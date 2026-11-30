@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { api } from './api'
 
 export default function App() {
+  if (window.location.search.includes('logout')) { localStorage.removeItem('wts_token'); window.location.replace('/app.html'); return null }
   const [products, setProducts] = useState<any[]>([])
   const [cart, setCart] = useState<any[]>(() => JSON.parse(localStorage.getItem('cart') || '[]'))
   const [checkout, setCheckout] = useState(false)
