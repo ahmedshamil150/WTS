@@ -3,11 +3,6 @@ main = "worker/src/index.ts"
 compatibility_date = "2026-11-27"
 compatibility_flags = ["nodejs_compat"]
 
-routes = [
-  { pattern = "wellnesstechsolutions.pk/*", zone_name = "wellnesstechsolutions.pk" },
-  { pattern = "www.wellnesstechsolutions.pk/*", zone_name = "wellnesstechsolutions.pk" }
-]
-
 [[d1_databases]]
 binding = "DB"
 database_name = "wts-db"
