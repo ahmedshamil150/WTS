@@ -5,6 +5,9 @@ import authRoutes from './routes/auth'
 import imageRoutes from './routes/images'
 import userRoutes from './routes/users'
 
+import productRoutes from './routes/products'
+import orderRoutes from './routes/orders'
+
 const app = new Hono<{ Bindings: Env }>()
 
 app.get('/api/health', (c) => c.json({ ok: true }))
@@ -12,6 +15,8 @@ app.get('/api/health', (c) => c.json({ ok: true }))
 app.route('/api/auth', authRoutes)
 app.route('/api/images', imageRoutes)
 app.route('/api/users', userRoutes)
+app.route('/api/products', productRoutes)
+app.route('/api/orders', orderRoutes)
 
 // SPA fallback
 app.all('*', async (c) => {
