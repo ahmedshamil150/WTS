@@ -1,0 +1,21 @@
+name = "wts"
+main = "worker/src/index.ts"
+compatibility_date = "2026-11-27"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "wts-db"
+database_id = "3bb82d18-14d8-4843-baee-3093de9f0aa9"
+
+[[r2_buckets]]
+binding = "IMAGES"
+bucket_name = "wts-images"
+
+[assets]
+binding = "ASSETS"
+directory = "./dist"
+not_found_handling = "single-page-application"
+
+[vars]
+MAX_UPLOAD_BYTES = "10485760"
