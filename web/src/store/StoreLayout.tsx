@@ -1,0 +1,98 @@
+import { useEffect, useState, type ReactNode } from 'react'
+import { contactDetails, generalEnquiryUrl } from './storeData'
+
+type StoreSection = 'home' | 'products' | 'repairs' | 'about' | 'contact'
+
+const navigation: Array<{ label: string; href: string; section: StoreSection }> = [
+  { label: 'Home', href: '/', section: 'home' },
+  { label: 'Products', href: '/products', section: 'products' },
+  { label: 'Repair services', href: '/repairs', section: 'repairs' },
+  { label: 'About', href: '/about', section: 'about' },
+  { label: 'Contact', href: '/contact', section: 'contact' },
+]
+
+export default function StoreLayout({
+  children,
+  activeSection,
+  pageTitle,
+}: {
+  children: ReactNode
+  activeSection: StoreSection
+  pageTitle: string
+}) {
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  useEffect(() => {
+    document.title = `${pageTitle} | Wellness Technical Solutions`
+  }, [pageTitle])
+
+  return (
+    <>
+      <a className="store-skip-link" href="#main-content">Skip to content</a>
+      <div className="store-announcement">
+        <span>Medical imaging equipment, parts & repair support across Pakistan</span>
+        <a href={generalEnquiryUrl('Hello, I would like to speak with the WTS team.')}>Talk to our team <span aria-hidden="true">↗</span></a>
+      </div>
+      <header className="store-header">
+        <a className="store-brand" href="/" aria-label="Wellness Technical Solutions home" onClick={() => setMenuOpen(false)}>
+          <img src="/logo.png" alt="" />
+          <span><strong>Wellness Technical</strong><small>Solutions</small></span>
+        </a>
+        <button
+          className="store-menu-toggle"
+          type="button"
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={menuOpen}
+          aria-controls="store-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span /><span />
+        </button>
+        <nav id="store-navigation" className={menuOpen ? 'store-navigation is-open' : 'store-navigation'} aria-label="Main navigation">
+          {navigation.map((item) => (
+            <a
+              href={item.href}
+              key={item.section}
+              aria-current={activeSection === item.section ? 'page' : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              {item.label}
+            </a>
+          ))}
+          <a className="store-nav-cta" href={generalEnquiryUrl()}>Get in touch <span aria-hidden="true">↗</span></a>
+        </nav>
+      </header>
+
+      <main id="main-content">{children}</main>
+
+      <footer className="store-footer">
+        <div className="store-footer-main">
+          <div className="store-footer-brand">
+            <a className="store-brand" href="/">
+              <img src="/logo.png" alt="" />
+              <span><strong>Wellness Technical</strong><small>Solutions</small></span>
+            </a>
+            <p>Medical imaging equipment and technical support for healthcare providers.</p>
+            <a className="store-footer-contact-link" href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a>
+          </div>
+          <div>
+            <h2>Explore</h2>
+            <a href="/products">All products</a>
+            <a href="/repairs">Repair services</a>
+            <a href="/about">About WTS</a>
+            <a href="/contact">Contact</a>
+          </div>
+          <div>
+            <h2>Contact</h2>
+            {contactDetails.phones.map((phone) => <a key={phone.href} href={phone.href}>{phone.label}</a>)}
+            <p>{contactDetails.address}</p>
+          </div>
+        </div>
+        <div className="store-footer-bottom">
+          <span>© {new Date().getFullYear()} Wellness Technical Solutions</span>
+          <a href="https://www.wellnesstechsolutions.pk/" target="_blank" rel="noreferrer">wellnesstechsolutions.pk <span aria-hidden="true">↗</span></a>
+        </div>
+      </footer>
+    </>
+  )
+}
