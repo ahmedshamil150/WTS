@@ -78,8 +78,8 @@ images.get('/:id/public', async (c) => {
   const rawPath = `/api/images/${id}/raw`
   const publicPath = `/api/images/${id}/public`
   const referenced = await c.env.DB.prepare(
-    'SELECT id FROM products WHERE active=1 AND (image_url LIKE ? OR image_url LIKE ?) LIMIT 1',
-  ).bind(`%${rawPath}%`, `%${publicPath}%`).first()
+    'SELECT id FROM products WHERE active=1 AND (instr(image_url, ?) > 0 OR instr(image_url, ?) > 0) LIMIT 1',
+  ).bind(rawPath, publicPath).first()
   if (!referenced) return c.json({ error: 'Not found' }, 404)
 
   const row = await c.env.DB.prepare('SELECT r2_key,mime_type FROM images WHERE id=?').bind(id).first<{ r2_key: string; mime_type: string }>()
@@ -99,8 +99,9 @@ images.delete('/:id', requireAuth, requireAdmin, async (c) => {
   const id = c.req.param('id')
   const row = await c.env.DB.prepare('SELECT r2_key FROM images WHERE id = ?').bind(id).first<{ r2_key: string }>()
   if (!row) return c.json({ error: 'Not found' }, 404)
-  const referenced = await c.env.DB.prepare('SELECT id FROM products WHERE image_url LIKE ? OR image_url LIKE ? LIMIT 1')
-    .bind(`%/api/images/${id}/raw%`, `%/api/images/${id}/public%`).first()
+  const referenced = await c.env.DB.prepare(
+    'SELECT id FROM products WHERE instr(image_url, ?) > 0 OR instr(image_url, ?) > 0 LIMIT 1',
+  ).bind(`/api/images/${id}/raw`, `/api/images/${id}/public`).first()
   if (referenced) return c.json({ error: 'This image is linked to a product. Change the product image before deleting it.' }, 409)
   await c.env.IMAGES.delete(row.r2_key)
   await c.env.DB.batch([
