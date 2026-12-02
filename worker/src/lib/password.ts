@@ -38,6 +38,7 @@ export async function verifyPassword(password: string, stored: string): Promise<
 }
 
 export function validatePasswordStrength(p: string): string | null {
+  if (p.length > 128) return 'Password must be 128 characters or fewer'
   if (p.length < 8) return 'Password must be at least 8 characters'
   return null
 }

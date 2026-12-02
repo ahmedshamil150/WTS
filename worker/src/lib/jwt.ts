@@ -8,6 +8,7 @@ function b64url(buf: ArrayBuffer) {
 }
 
 function b64urlDecode(s: string) {
+  if (!s || !/^[A-Za-z0-9_-]+$/.test(s) || s.length % 4 === 1) throw new Error('Invalid base64url data')
   s = s.replace(/-/g, '+').replace(/_/g, '/')
   while (s.length % 4) s += '='
   const bin = atob(s)
@@ -33,14 +34,32 @@ export async function signJwt(payload: Record<string, unknown>, secret: string, 
 }
 
 export async function verifyJwt(token: string, secret: string): Promise<Record<string, unknown> | null> {
-  const parts = token.split('.')
-  if (parts.length !== 3) return null
-  const [h, p, s] = parts
-  const k = await key(secret)
-  const ok = await crypto.subtle.verify('HMAC', k, b64urlDecode(s), enc.encode(`${h}.${p}`))
-  if (!ok) return null
-  let payload: any
-  try { payload = JSON.parse(new TextDecoder().decode(b64urlDecode(p))) } catch { return null }
-  if (typeof payload.exp !== 'number' || payload.exp < Math.floor(Date.now() / 1000)) return null
-  return payload
+  if (token.length > 4096) return null
+  try {
+    const parts = token.split('.')
+    if (parts.length !== 3 || parts.some((part) => !part)) return null
+    const [headerPart, payloadPart, signaturePart] = parts
+    const header: unknown = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(b64urlDecode(headerPart)))
+    if (!header || typeof header !== 'object' || Array.isArray(header)) return null
+    const headerRecord = header as Record<string, unknown>
+    if (headerRecord.alg !== 'HS256' || (headerRecord.typ !== undefined && headerRecord.typ !== 'JWT')) return null
+
+    const valid = await crypto.subtle.verify(
+      'HMAC',
+      await key(secret),
+      b64urlDecode(signaturePart),
+      enc.encode(`${headerPart}.${payloadPart}`),
+    )
+    if (!valid) return null
+
+    const payload: unknown = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(b64urlDecode(payloadPart)))
+    if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return null
+    const payloadRecord = payload as Record<string, unknown>
+    if (typeof payloadRecord.exp !== 'number' || !Number.isFinite(payloadRecord.exp) || payloadRecord.exp <= Math.floor(Date.now() / 1000)) {
+      return null
+    }
+    return payloadRecord
+  } catch {
+    return null
+  }
 }

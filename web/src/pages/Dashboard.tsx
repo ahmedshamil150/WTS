@@ -1,49 +1,97 @@
 import { useEffect, useState } from 'react'
-import { api, fetchImageBlobUrl } from '../api'
+import { api } from '../api'
+import type { AdminSummary } from '../admin/types'
+import { errorMessage, formatDate, formatMoney } from '../admin/format'
 
-export default function Dashboard({ user }: { user: any }) {
-  const [images, setImages] = useState<any[]>([])
-  const [urls, setUrls] = useState<Record<string, string>>({})
+type SummaryDestination = 'products' | 'orders' | 'images'
+
+export default function Dashboard({ onNavigate }: { onNavigate: (section: SummaryDestination) => void }) {
+  const [summary, setSummary] = useState<AdminSummary | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
 
   const load = async () => {
-    const data: any[] = await api('/images')
-    setImages(data)
-    const newUrls: Record<string, string> = {}
-    for (const img of data) {
-      try { newUrls[img.id] = await fetchImageBlobUrl(img.id) } catch {}
+    setError('')
+    try {
+      setSummary(await api<AdminSummary>('/admin/summary'))
+    } catch (reason) {
+      setError(errorMessage(reason))
+    } finally {
+      setLoading(false)
     }
-    setUrls(newUrls)
   }
 
-  useEffect(() => { load() }, [])
+  useEffect(() => { void load() }, [])
 
-  const upload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (!file) return
-    const fd = new FormData()
-    fd.append('file', file)
-    await api('/images', { method: 'POST', body: fd })
-    load()
-  }
-
-  const del = async (id: string) => {
-    await api(`/images/${id}`, { method: 'DELETE' })
-    load()
-  }
+  const counts = summary?.counts
 
   return (
-    <div>
-      <h2>Images</h2>
-      {user.role === 'admin' && <input type="file" onChange={upload} />}
-      <div className="grid" style={{ marginTop: 16 }}>
-        {images.map((img) => (
-          <div className="card" key={img.id}>
-            {urls[img.id] && <img className="thumb" src={urls[img.id]} alt={img.filename} />}
-            <div style={{ marginTop: 8, fontSize: 12 }}>{img.filename}</div>
-            {user.role === 'admin' && <button onClick={() => del(img.id)} style={{ marginTop: 8 }}>Delete</button>}
-          </div>
-        ))}
+    <section>
+      <div className="admin-page-heading">
+        <div>
+          <p className="admin-kicker">STORE OVERVIEW</p>
+          <h1>Good to see you.</h1>
+          <p>Here is what is happening with your store.</p>
+        </div>
+        <button className="admin-secondary-button" type="button" onClick={() => void load()}>Refresh</button>
       </div>
-    </div>
+
+      {error && <div className="admin-alert admin-alert-error" role="alert">{error}</div>}
+
+      <div className="admin-stat-grid">
+        <button className="admin-stat-card" type="button" onClick={() => onNavigate('products')}>
+          <span className="admin-stat-label">Total products</span>
+          <strong>{loading ? '—' : counts?.products ?? 0}</strong>
+          <span className="admin-stat-meta">{counts?.activeProducts ?? 0} active in the catalog</span>
+        </button>
+        <button className="admin-stat-card" type="button" onClick={() => onNavigate('orders')}>
+          <span className="admin-stat-label">Orders</span>
+          <strong>{loading ? '—' : counts?.orders ?? 0}</strong>
+          <span className="admin-stat-meta">{counts?.pendingOrders ?? 0} need attention</span>
+        </button>
+        <button className="admin-stat-card" type="button" onClick={() => onNavigate('images')}>
+          <span className="admin-stat-label">Images stored</span>
+          <strong>{loading ? '—' : counts?.images ?? 0}</strong>
+          <span className="admin-stat-meta">Saved in your image library</span>
+        </button>
+        <div className="admin-stat-card admin-stat-static">
+          <span className="admin-stat-label">Team members</span>
+          <strong>{loading ? '—' : counts?.users ?? 0}</strong>
+          <span className="admin-stat-meta">Active store accounts</span>
+        </div>
+      </div>
+
+      <section className="admin-panel">
+        <div className="admin-panel-heading">
+          <div>
+            <h2>Recent orders</h2>
+            <p>Your latest customer activity.</p>
+          </div>
+          <button className="admin-text-button" type="button" onClick={() => onNavigate('orders')}>View all orders</button>
+        </div>
+        {loading ? <div className="admin-empty">Loading recent orders...</div> : !summary?.recentOrders.length ? (
+          <div className="admin-empty">No orders yet.</div>
+        ) : (
+          <div className="admin-table-wrap">
+            <table className="admin-table">
+              <thead>
+                <tr><th>Order</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                {summary.recentOrders.map((order) => (
+                  <tr key={order.id}>
+                    <td className="admin-mono">#{order.id.slice(0, 8)}</td>
+                    <td>{order.customer_name}</td>
+                    <td>{formatDate(order.created_at)}</td>
+                    <td>{formatMoney(order.total)}</td>
+                    <td><span className={`admin-status status-${order.status}`}>{order.status}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    </section>
   )
 }
