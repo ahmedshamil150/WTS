@@ -1,28 +1,143 @@
 # WTS App
 
-Vite + React frontend, Cloudflare Workers (Hono) API, D1 database, R2 storage.
+Storefront and management system for **Wellness Technical Solutions**, a supplier of
+ultrasound machines, probes, spare parts, accessories and repair services in Pakistan.
+
+- **Frontend:** React 18 + Vite 6 + TypeScript (single bundle, hand-rolled routing)
+- **API:** Cloudflare Workers + Hono 4 (all routes under `/api`)
+- **Database:** Cloudflare D1 (`wts-db`) with migrations in `migrations/`
+- **Images:** Cloudflare R2 (`wts-images`)
+- **Public domain:** https://wellnesstechsolutions.pk
+
+## Current live topology
+
+| Surface | Host | Notes |
+|---|---|---|
+| Storefront + admin | Worker `wts` on `wellnesstechsolutions.pk` | The Worker serves the API *and* the built SPA from `dist` via the `ASSETS` binding. |
+| API | `https://wellnesstechsolutions.pk/api` and `https://wts.<account>.workers.dev/api` | Same Worker. |
+| Static mirror | Pages project `wts-storefront` → `https://wts-storefront.pages.dev` | Built from GitHub `main`. Its production build uses `VITE_API_BASE_URL` to call the Worker. |
+
+> **Important:** the custom domain is attached to the **Worker**, not the Pages project.
+> A push to GitHub updates `wts-storefront.pages.dev`, but the live domain only changes
+> after `npm run deploy` (or a GitHub Action that runs it). Pick one deploy path and keep it.
 
 ## Commands
-- npm install
-- npm run dev
-- npx wrangler dev
-- npm run build
-- npm run deploy
-- npm run db:migrate:local / db:migrate:remote
+
+```bash
+npm install
+npm run dev                 # Vite on :5173, proxies /api -> localhost:8787
+npx wrangler dev            # Worker + local D1/R2 on :8787
+npm run build               # build the SPA into dist/
+npm run deploy              # build + deploy the Worker and assets
+npm run db:migrate:local    # apply migrations to the local D1
+npm run db:migrate:remote   # apply migrations to production D1
+npx tsc --noEmit            # type-check frontend and Worker
+```
+
+## Environment
+
+Copy `.env.example` to `.env` (never commit it) and fill in the Cloudflare values.
+`.dev.vars.example` is the local equivalent for `wrangler dev` secrets.
+
+| Key | Where | Purpose |
+|---|---|---|
+| `CLOUDFLARE_API_TOKEN` | `.env` / CI | Wrangler deploy + Pages upload |
+| `CLOUDFLARE_ACCOUNT_ID` | `.env` / CI | Cloudflare account |
+| `D1_DATABASE_ID` | `.env` | Reference only; `wrangler.toml` holds the binding |
+| `R2_BUCKET` | `.env` | Reference only; `wrangler.toml` holds the binding |
+| `JWT_SECRET` | Worker secret | Signs admin session tokens (`wrangler secret put JWT_SECRET`) |
+| `VITE_API_BASE_URL` | Pages env (production) | Worker URL used when the SPA is not same-origin |
+| `ALLOWED_ORIGINS` | `wrangler.toml` | Extra browser origins allowed to call the API (comma-separated) |
+| `MAX_UPLOAD_BYTES` | `wrangler.toml` | Image upload limit (default 10 MB) |
+
+Local Vite loads `VITE_*` values from the project-root `.env` (`envDir` in
+`vite.config.ts`). Only `VITE_*` values are exposed to the browser.
+
+## Admin panel
+
+The admin panel lives at `/admin`. It uses the Worker API, D1 and R2 to manage:
+
+- Overview: product/order/user/image counts and recent orders
+- Products: create, edit, activate/deactivate, archive, choose images
+- Orders: filter, view line items, update status
+- Image library: upload, preview, delete (linked images are protected)
+- Team access: create admins/staff, change roles, deactivate accounts
+- Activity log: audit trail for every mutation
+- Security: change your password
+
+The topbar connection badge reflects a real `GET /api/health` check (API + D1), polled
+every 60 seconds and when the browser goes online/offline. Expired sessions are cleared
+before a request is sent and explain themselves on the sign-in screen.
+
+Sign in with an active administrator account. First-admin setup is offered only while
+the `users` table is empty.
 
 ## API
-See brief. All routes prefixed /api.
 
-## Store administration
+| Method | Route | Auth | Purpose |
+|---|---|---|---|
+| GET | `/api/health` | none | API + D1 health |
+| POST | `/api/auth/bootstrap` | none (first user only) | Create the first admin |
+| POST | `/api/auth/login` | none | Sign in |
+| GET | `/api/auth/me` | bearer | Current user |
+| POST | `/api/auth/change-password` | bearer | Change password |
+| GET | `/api/products` | none | Active products |
+| GET | `/api/products/:id` | none | Product detail |
+| POST/PATCH/DELETE | `/api/products…` | admin | Manage catalog (delete = archive) |
+| POST | `/api/orders` | none | Place an order (server-priced) |
+| GET/PATCH | `/api/orders…` | admin | Review/update orders |
+| GET/POST | `/api/images…` | auth/admin | Image library |
+| GET | `/api/images/:id/public` | none | Image used by an active product |
+| GET/POST/PATCH/DELETE | `/api/users…` | admin | Team accounts |
+| GET | `/api/admin/summary`, `/api/admin/audit` | admin | Dashboard + audit |
 
-The admin panel is available at `/admin`. It uses the existing Worker API, D1 database, and R2 image bucket to manage products, orders, images, team access, account security, and audit history. Sign in with an active administrator account; first-admin setup is offered only when the database has no users.
+## CORS
 
-For production Pages builds, set `VITE_API_BASE_URL` to the URL of the WTS Worker so the admin frontend can reach its API. The Worker CORS allowlist must include the Pages site origin. For local development, run Vite and Wrangler locally; Vite proxies `/api` to `http://localhost:8787`.
+The Worker allows:
 
-Run `npx tsc --noEmit` to type-check the frontend and Worker.
+- same-origin requests (the custom domain)
+- `https://wts-storefront.pages.dev`
+- any `https://<hash>.wts-storefront.pages.dev` preview deployment
+- any `http://localhost:<port>` for development
+- anything listed in `ALLOWED_ORIGINS`
 
-## Cloudflare Pages storefront
+Add a custom Pages domain to `ALLOWED_ORIGINS` in `wrangler.toml` before pointing it at
+the API.
 
-The public storefront is deployed from the `ahmedshamil150/WTS` GitHub repository by the dedicated `wts-storefront` Pages project. Its production branch is `main`, with `npm run build` as the build command and `dist` as the output directory.
+## Deploying
 
-To upload a local build manually, run `npm run build` followed by `npx wrangler pages deploy dist --project-name wts-storefront --env-file .env`. This deploys only the static storefront; `npm run deploy` continues to deploy the Worker.
+**Worker (current live path):**
+
+```bash
+npm run deploy
+```
+
+**GitHub Actions (recommended):**
+
+`.github/workflows/deploy.yml` type-checks, builds and deploys the Worker and its assets
+on every push to `main`. Add these repository secrets first:
+
+- `CLOUDFLARE_API_TOKEN`
+- `CLOUDFLARE_ACCOUNT_ID`
+
+`JWT_SECRET` stays a Worker secret and is not needed by the workflow.
+
+**Pages (static mirror / preview):**
+
+GitHub `main` builds automatically with:
+
+- Build command: `npm run build`
+- Output directory: `dist`
+- Production env: `VITE_API_BASE_URL=https://wts.<account>.workers.dev`
+
+Or upload manually:
+
+```bash
+npm run build
+npx wrangler pages deploy dist --project-name wts-storefront --env-file .env
+```
+
+`assets/_headers` is copied into `dist` and applies to Pages and Workers assets
+(security headers, immutable asset caching). SPA deep links are handled by the Worker's
+`not_found_handling = "single-page-application"` setting and by Pages' own SPA fallback —
+do **not** add a `/* /index.html 200` redirect rule, Workers rejects it as a loop.

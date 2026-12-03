@@ -10,19 +10,68 @@ import adminRoutes from './routes/admin'
 
 const app = new Hono<{ Bindings: Env }>()
 
-const allowedOrigins = new Set([
+// Origins that are always allowed to call the API. Keep in sync with
+// ALLOWED_ORIGINS in wrangler.toml when adding custom domains.
+const DEFAULT_ALLOWED_ORIGINS = [
   'https://wts-storefront.pages.dev',
-  'http://localhost:5173',
-])
+  'https://wellnesstechsolutions.pk',
+  'https://www.wellnesstechsolutions.pk',
+]
+
+function configuredOrigins(env: Env) {
+  return (env.ALLOWED_ORIGINS ?? '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean)
+}
+
+function isAllowedOrigin(origin: string, env: Env, requestUrl: string) {
+  if (!origin) return false
+
+  // Same-origin requests (the Worker serves both the storefront and the API
+  // on the custom domain) do not need CORS, but browsers may still send an
+  // Origin header for non-GET requests.
+  try {
+    if (new URL(origin).origin === new URL(requestUrl).origin) return true
+  } catch {
+    return false
+  }
+
+  if (DEFAULT_ALLOWED_ORIGINS.includes(origin)) return true
+  if (configuredOrigins(env).includes(origin)) return true
+
+  // Cloudflare Pages preview deployments (<hash>.wts-storefront.pages.dev).
+  if (/^https:\/\/[a-z0-9-]+\.wts-storefront\.pages\.dev$/i.test(origin)) return true
+
+  // Local development on any port (Vite picks the next free port when 5173
+  // is busy, so an exact list is brittle).
+  if (/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin)) return true
+
+  return false
+}
 
 app.use('/api/*', cors({
-  origin: (origin) => allowedOrigins.has(origin) ? origin : '',
+  origin: (origin, c) => isAllowedOrigin(origin, c.env, c.req.url) ? origin : '',
   allowMethods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
   allowHeaders: ['Authorization', 'Content-Type'],
   maxAge: 600,
 }))
 
-app.get('/api/health', (c) => c.json({ ok: true }))
+app.use('/api/*', async (c, next) => {
+  await next()
+  c.res.headers.set('X-Content-Type-Options', 'nosniff')
+  c.res.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin')
+})
+
+app.get('/api/health', async (c) => {
+  try {
+    await c.env.DB.prepare('SELECT 1').first()
+    return c.json({ ok: true, database: true, time: new Date().toISOString() })
+  } catch (error) {
+    console.error('Health check failed', error)
+    return c.json({ ok: false, database: false }, 503)
+  }
+})
 
 app.route('/api/auth', authRoutes)
 app.route('/api/images', imageRoutes)
@@ -31,7 +80,10 @@ app.route('/api/products', productRoutes)
 app.route('/api/orders', orderRoutes)
 app.route('/api/admin', adminRoutes)
 
-// SPA fallback
+// Unknown API routes must return JSON, never the SPA shell.
+app.all('/api/*', (c) => c.json({ error: 'Not found' }, 404))
+
+// SPA fallback for the storefront and admin panel.
 app.all('*', async (c) => {
   return c.env.ASSETS.fetch(c.req.raw)
 })

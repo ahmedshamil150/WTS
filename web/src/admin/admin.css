@@ -200,6 +200,20 @@
   box-shadow: 0 0 0 3px #e4f2e9;
 }
 
+.admin-connection.is-checking > span {
+  background: #c9a227;
+  box-shadow: 0 0 0 3px #f7efd6;
+}
+
+.admin-connection.is-offline {
+  color: #8b3f3f;
+}
+
+.admin-connection.is-offline > span {
+  background: #c0564f;
+  box-shadow: 0 0 0 3px #f6e3e0;
+}
+
 .admin-profile {
   display: flex;
   align-items: center;
@@ -496,6 +510,7 @@ button.admin-stat-card:hover { border-color: #a7beb2; transform: translateY(-2px
 }
 .admin-alert-error { border-color: #f0d1d1; color: #8b3f3f; background: #fff6f5; }
 .admin-alert-success { border-color: #d3e8d8; color: #35684b; background: #f3fbf5; }
+.admin-alert-info { border-color: #d8e3ee; color: #355b7a; background: #f4f9fd; }
 
 .admin-modal-backdrop {
   position: fixed;

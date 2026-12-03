@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ApiError, api, AUTH_UNAUTHORIZED_EVENT, getToken, setToken } from '../api'
+import { ApiError, api, AUTH_UNAUTHORIZED_EVENT, getApiUrl, getToken, setToken } from '../api'
 import Dashboard from '../pages/Dashboard'
 import ImagesPage from '../pages/Images'
 import Login from '../pages/Login'
@@ -22,12 +22,14 @@ const sections = [
 ] as const
 
 type SectionId = typeof sections[number]['id']
+type ApiStatus = 'checking' | 'online' | 'offline'
 
 export default function AdminApp() {
   const [user, setUser] = useState<AuthUser | null>(null)
   const [checkingSession, setCheckingSession] = useState(true)
   const [sessionError, setSessionError] = useState('')
   const [section, setSection] = useState<SectionId>('overview')
+  const [apiStatus, setApiStatus] = useState<ApiStatus>('checking')
 
   useEffect(() => {
     document.title = 'Store admin | Wellness Technical Solutions'
@@ -57,6 +59,35 @@ export default function AdminApp() {
     return () => {
       active = false
       window.removeEventListener(AUTH_UNAUTHORIZED_EVENT, handleUnauthorized)
+    }
+  }, [])
+
+  // Keep the connection badge honest: it reflects a real API + D1 health check
+  // instead of assuming the database is always reachable.
+  useEffect(() => {
+    let active = true
+    const checkConnection = async () => {
+      try {
+        const res = await fetch(getApiUrl('/api/health'), { cache: 'no-store' })
+        const data = await res.json().catch(() => null) as { ok?: unknown; database?: unknown } | null
+        if (!active) return
+        setApiStatus(res.ok && data?.ok === true && data.database === true ? 'online' : 'offline')
+      } catch {
+        if (active) setApiStatus('offline')
+      }
+    }
+
+    void checkConnection()
+    const timer = window.setInterval(() => { void checkConnection() }, 60_000)
+    const handleOnline = () => { void checkConnection() }
+    const handleOffline = () => setApiStatus('offline')
+    window.addEventListener('online', handleOnline)
+    window.addEventListener('offline', handleOffline)
+    return () => {
+      active = false
+      window.clearInterval(timer)
+      window.removeEventListener('online', handleOnline)
+      window.removeEventListener('offline', handleOffline)
     }
   }, [])
 
@@ -145,7 +176,14 @@ export default function AdminApp() {
             <span>Store admin</span>
           </div>
           <div className="admin-topbar-spacer" />
-          <span className="admin-connection"><span /> Database connected</span>
+          <span className={`admin-connection is-${apiStatus}`} role="status" aria-live="polite">
+            <span aria-hidden="true" />
+            {apiStatus === 'online'
+              ? 'Store API & database connected'
+              : apiStatus === 'offline'
+                ? 'Store API unreachable'
+                : 'Checking connection...'}
+          </span>
           <div className="admin-profile">
             <span className="admin-avatar">{user.email.slice(0, 1).toUpperCase()}</span>
             <span className="admin-profile-email">{user.email}</span>

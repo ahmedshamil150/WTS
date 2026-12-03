@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { api, setToken } from '../api'
+import { api, setToken, takeSessionNotice } from '../api'
 import type { AuthUser } from '../admin/types'
 
 interface LoginResponse {
@@ -15,6 +15,7 @@ export default function Login({ onAuth }: { onAuth: (user: AuthUser) => void }) 
   const [checking, setChecking] = useState(true)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
+  const [notice, setNotice] = useState(() => takeSessionNotice())
 
   useEffect(() => {
     let active = true
@@ -34,6 +35,7 @@ export default function Login({ onAuth }: { onAuth: (user: AuthUser) => void }) 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setError('')
+    setNotice('')
     setSubmitting(true)
     try {
       const response = await api<LoginResponse>(bootstrap ? '/auth/bootstrap' : '/auth/login', {
@@ -86,6 +88,7 @@ export default function Login({ onAuth }: { onAuth: (user: AuthUser) => void }) 
                 placeholder="Enter your password"
               />
             </label>
+            {notice && !error && <div className="admin-alert admin-alert-info" role="status">{notice}</div>}
             {error && <div className="admin-alert admin-alert-error" role="alert">{error}</div>}
             <button className="admin-primary-button" type="submit" disabled={submitting}>
               {submitting ? 'Please wait...' : bootstrap ? 'Create administrator' : 'Sign in'}

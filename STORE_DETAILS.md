@@ -1,4 +1,4 @@
-# Wellness Technical Solutions (WTS) — Store Details
+# Wellness Technical Solutions (WTS) â€” Store Details
 
 ## Brand
 - Name: Wellness Technical Solutions (WTS / Wellness Tech Solutions)
@@ -42,7 +42,7 @@
 - SEO: Organization/WebSite/Breadcrumb/CollectionPage JSON-LD
 
 ## Current State
-- Site replaced with coming soon page
-- All original pages overwritten with coming soon content
+- Full storefront + admin panel (not a coming-soon page)
 - GitHub: https://github.com/ahmedshamil150/WTS.git
-- Deployed via Vercel
+- Live domain served by the Cloudflare Worker (`wts`); Pages project `wts-storefront` is the static mirror
+- See README.md and CLOUDFLARE_SETUP.md for the current deployment topology

@@ -4,6 +4,9 @@ export interface Env {
   ASSETS: Fetcher
   MAX_UPLOAD_BYTES: string
   JWT_SECRET: string
+  /** Comma-separated list of additional browser origins allowed to call the API. */
+  ALLOWED_ORIGINS?: string
+  ENVIRONMENT?: string
 }
 
 export interface AuthUser {
