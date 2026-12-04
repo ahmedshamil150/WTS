@@ -88,6 +88,13 @@ Pushing to GitHub updates Pages and the Worker. The public custom domain is serv
 the Worker, so the `Workers Builds: wts` check is the one that updates
 `wellnesstechsolutions.pk`.
 
+### Optional GitHub Actions deploy
+
+`.github/workflows/deploy.yml` is an additional type-checked Worker deploy. It runs its
+deploy step only when `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are configured
+as repository secrets; otherwise it skips with a warning. Cloudflare's Git integration
+remains the primary path.
+
 ## 8. CORS
 
 Allowed origins are configured in `worker/src/index.ts` and `wrangler.toml`:

@@ -120,9 +120,11 @@ Both Cloudflare projects are connected to this repository and build on every pus
 - `Workers Builds: wts` — builds and deploys the Worker + static assets to the live domain
 - `Cloudflare Pages` — builds `wts-storefront` (production and preview URLs)
 
-No GitHub Actions secrets are required for this. If you ever switch to a custom Actions
-workflow, use `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` repository secrets and
-disable one of the two deploy paths so they don't race.
+No GitHub Actions secrets are required for Cloudflare's builds. The optional
+`.github/workflows/deploy.yml` does a second, type-checked Worker deploy only when
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets exist; otherwise it
+skips the deploy with a warning. Keep one deploy path if you want to avoid duplicate
+builds.
 
 **Pages (static mirror / preview):**
 
