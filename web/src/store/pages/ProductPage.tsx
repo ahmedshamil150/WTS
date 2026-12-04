@@ -186,6 +186,14 @@ export default function ProductPage({ productId }: { productId: string }) {
   const images = useMemo(() => product ? productImageUrls(product) : [], [product])
   const specs = useMemo(() => parseSpecs(product?.specs ?? ''), [product?.specs])
 
+  useEffect(() => {
+    if (!product || window.location.hash !== '#enquire') return
+    const timer = window.setTimeout(() => {
+      document.getElementById('enquire')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }, 60)
+    return () => window.clearTimeout(timer)
+  }, [product])
+
   if (loading) return <section className="store-page-section"><div className="store-container"><div className="store-state" role="status">Loading product details...</div></div></section>
   if (!product) {
     return (
