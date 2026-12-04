@@ -16,7 +16,12 @@ admin.get('/summary', requireAuth, requireAdmin, async (c) => {
     c.env.DB.prepare("SELECT COUNT(*) AS count FROM repair_jobs WHERE status='new'").first<{ count: number }>(),
     c.env.DB.prepare('SELECT COUNT(*) AS count FROM product_enquiries').first<{ count: number }>(),
     c.env.DB.prepare(
-      'SELECT id,customer_name,total,status,created_at FROM orders ORDER BY created_at DESC LIMIT 6',
+      `SELECT o.id,o.customer_name,o.total,o.status,o.created_at,
+         EXISTS(
+           SELECT 1 FROM order_items oi JOIN products p ON p.id=oi.product_id
+           WHERE oi.order_id=o.id AND p.price_on_request=1
+         ) AS price_on_request
+       FROM orders o ORDER BY o.created_at DESC LIMIT 6`,
     ).all(),
     c.env.DB.prepare(
       "SELECT id,customer_name,equipment_type,status,created_at FROM repair_jobs ORDER BY created_at DESC LIMIT 6",

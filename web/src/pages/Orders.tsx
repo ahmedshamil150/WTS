@@ -55,11 +55,12 @@ export default function OrdersPage() {
   }
 
   const visibleOrders = statusFilter === 'all' ? orders : orders.filter((order) => order.status === statusFilter)
+  const orderOnRequest = (order: Order) => order.price_on_request === 1 || Boolean(order.items?.some((item) => item.price_on_request === 1))
 
   return (
     <section>
       <div className="admin-page-heading">
-        <div><p className="admin-kicker">CUSTOMER ACTIVITY</p><h1>Orders</h1><p>Review and update customer orders.</p></div>
+        <div><p className="admin-kicker">CUSTOMER ACTIVITY</p><h1>Order requests</h1><p>Review requests sent from the storefront and update their status.</p></div>
         <button className="admin-secondary-button" type="button" onClick={() => void load()}>Refresh</button>
       </div>
       {error && <div className="admin-alert admin-alert-error" role="alert">{error}</div>}
@@ -67,14 +68,14 @@ export default function OrdersPage() {
         <div className="admin-toolbar">
           <label className="admin-filter-label">Status
             <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)}>
-              <option value="all">All orders</option>
+              <option value="all">All order requests</option>
               {statuses.map((status) => <option value={status} key={status}>{status}</option>)}
             </select>
           </label>
-          <span className="admin-toolbar-count">{visibleOrders.length} orders</span>
+          <span className="admin-toolbar-count">{visibleOrders.length} order requests</span>
         </div>
-        {loading ? <div className="admin-empty">Loading orders...</div> : visibleOrders.length === 0 ? (
-          <div className="admin-empty">{orders.length ? 'No orders match this status.' : 'No orders have been placed yet.'}</div>
+        {loading ? <div className="admin-empty">Loading order requests...</div> : visibleOrders.length === 0 ? (
+          <div className="admin-empty">{orders.length ? 'No order requests match this status.' : 'No order requests have been sent yet.'}</div>
         ) : (
           <div className="admin-table-wrap">
             <table className="admin-table">
@@ -83,9 +84,9 @@ export default function OrdersPage() {
                 {visibleOrders.map((order) => (
                   <tr key={order.id}>
                     <td className="admin-mono">#{order.id.slice(0, 8)}</td>
-                    <td><strong>{order.customer_name}</strong><small className="admin-cell-subtitle">{order.customer_email}</small></td>
+                    <td><strong>{order.customer_name}</strong><small className="admin-cell-subtitle">{order.customer_email || order.customer_phone || 'No contact details'}</small></td>
                     <td>{formatDate(order.created_at)}</td>
-                    <td>{formatMoney(order.total)}</td>
+                    <td>{order.price_on_request === 1 ? 'On request' : formatMoney(order.total)}</td>
                     <td>
                       <select
                         className={`admin-status-select status-${order.status}`}
@@ -118,9 +119,9 @@ export default function OrdersPage() {
             </div>
             <div className="admin-order-customer">
               <div><span>Customer</span><strong>{selected.customer_name}</strong></div>
-              <div><span>Email</span><a href={`mailto:${selected.customer_email}`}>{selected.customer_email}</a></div>
-              <div><span>Phone</span><strong>{selected.customer_phone || 'Not provided'}</strong></div>
-              <div><span>Delivery address</span><strong>{selected.address}</strong></div>
+              <div><span>Email</span>{selected.customer_email ? <a href={`mailto:${selected.customer_email}`}>{selected.customer_email}</a> : <strong>Not provided</strong>}</div>
+              <div><span>Phone / WhatsApp</span><strong>{selected.customer_phone || 'Not provided'}</strong></div>
+              <div><span>Delivery details</span><strong>{selected.address || 'To be confirmed on WhatsApp'}</strong></div>
               <div><span>Placed</span><strong>{formatDate(selected.created_at)}</strong></div>
               <div><span>Status</span><span className={`admin-status status-${selected.status}`}>{selected.status}</span></div>
             </div>
@@ -129,11 +130,17 @@ export default function OrdersPage() {
               <div className="admin-order-items">
                 {selected.items.map((item) => (
                   <div className="admin-order-item" key={item.id}>
-                    <div><strong>{item.product_name}</strong><span>Qty {item.quantity} · {formatMoney(item.price)} each</span></div>
-                    <strong>{formatMoney(item.quantity * item.price)}</strong>
+                    <div>
+                      <strong>{item.product_name}</strong>
+                      <span>Qty {item.quantity} · {item.price_on_request === 1 ? 'Price on request' : `${formatMoney(item.price)} each`}</span>
+                    </div>
+                    <strong>{item.price_on_request === 1 ? 'On request' : formatMoney(item.quantity * item.price)}</strong>
                   </div>
                 ))}
-                <div className="admin-order-total"><span>Total</span><strong>{formatMoney(selected.total)}</strong></div>
+                <div className="admin-order-total">
+                  <span>Total</span>
+                  <strong>{orderOnRequest(selected) ? 'Confirm on WhatsApp' : formatMoney(selected.total)}</strong>
+                </div>
               </div>
             )}
           </section>

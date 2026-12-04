@@ -2,9 +2,12 @@ import { Hono } from 'hono'
 import { requireAuth, requireAdmin } from '../lib/auth'
 import { normalizeEmail, readJsonRecord } from '../lib/request'
 import type { AppEnv } from '../lib/auth'
+import type { Env } from '../types'
 
 const ORDER_STATUSES = ['pending', 'processing', 'shipped', 'completed', 'cancelled'] as const
 type OrderStatus = typeof ORDER_STATUSES[number]
+
+const DEFAULT_WHATSAPP = '923235599943'
 
 interface RequestedItem {
   id: string
@@ -13,26 +16,70 @@ interface RequestedItem {
 
 interface OrderProduct {
   id: string
+  name: string
   price: number
+  price_on_request: number
   active: number
+}
+
+interface PricedItem {
+  id: string
+  name: string
+  quantity: number
+  price: number
+  priceOnRequest: boolean
+}
+
+function normalizePhone(value: unknown): string | null {
+  if (typeof value !== 'string') return null
+  const digits = value.replace(/\D/g, '')
+  return digits.length >= 7 && digits.length <= 15 ? digits : null
+}
+
+function referenceFor(id: string): string {
+  return id.slice(0, 8).toUpperCase()
+}
+
+function orderWhatsAppUrl(env: Env, name: string, reference: string, items: PricedItem[]): string {
+  const whatsapp = (env.WHATSAPP_NUMBER || DEFAULT_WHATSAPP).replace(/\D/g, '') || DEFAULT_WHATSAPP
+  const lines = items.map((item) => `${item.quantity} × ${item.name}`).join(', ')
+  const message = `Hello, I'm ${name}. I would like to request order ${reference}: ${lines}. Please confirm the price, availability and delivery.`
+  return `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`
 }
 
 const orders = new Hono<AppEnv>()
 
+// Public: submit an order request from the storefront. No payment is taken;
+// the customer is handed to WhatsApp to confirm price and delivery.
 orders.post('/', async (c) => {
   const body = await readJsonRecord(c)
-  const email = body ? normalizeEmail(body.email) : null
-  if (!body || typeof body.name !== 'string' || typeof body.address !== 'string' || !email) {
-    return c.json({ error: 'Name, valid email, and address are required' }, 400)
+  if (!body) return c.json({ error: 'Invalid JSON body' }, 400)
+
+  if (typeof body.website === 'string' && body.website.trim() !== '') {
+    return c.json({ error: 'Unable to submit this request' }, 400)
+  }
+  if (typeof body.name !== 'string' || body.name.trim().length < 2 || body.name.trim().length > 120) {
+    return c.json({ error: 'Enter your name' }, 400)
   }
   const name = body.name.trim()
-  const address = body.address.trim()
-  const phone = typeof body.phone === 'string' ? body.phone.trim() : ''
-  if (name.length < 2 || name.length > 120 || address.length === 0 || address.length > 1000 || phone.length > 40) {
-    return c.json({ error: 'Customer details are invalid' }, 400)
+  const phone = normalizePhone(body.phone)
+  if (!phone) return c.json({ error: 'Enter a valid phone or WhatsApp number' }, 400)
+
+  if (body.email !== undefined && body.email !== null && body.email !== '' && typeof body.email !== 'string') {
+    return c.json({ error: 'Email must be text' }, 400)
   }
+  const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : ''
+  if (email && (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
+    return c.json({ error: 'Enter a valid email address' }, 400)
+  }
+  if (body.address !== undefined && body.address !== null && typeof body.address !== 'string') {
+    return c.json({ error: 'Delivery details must be text' }, 400)
+  }
+  const address = typeof body.address === 'string' ? body.address.trim() : ''
+  if (address.length > 1000) return c.json({ error: 'Delivery details are too long' }, 400)
+
   if (!Array.isArray(body.items) || body.items.length === 0 || body.items.length > 100) {
-    return c.json({ error: 'Add at least one product to the order' }, 400)
+    return c.json({ error: 'Add at least one product to the request' }, 400)
   }
 
   const requested: RequestedItem[] = []
@@ -51,7 +98,7 @@ orders.post('/', async (c) => {
 
   const productRows = await Promise.all(
     [...quantities.keys()].map((id) =>
-      c.env.DB.prepare('SELECT id,price,active FROM products WHERE id=?').bind(id).first<OrderProduct>(),
+      c.env.DB.prepare('SELECT id,name,price,price_on_request,active FROM products WHERE id=?').bind(id).first<OrderProduct>(),
     ),
   )
   const availableProducts = productRows.filter(
@@ -61,14 +108,16 @@ orders.post('/', async (c) => {
     return c.json({ error: 'One or more products are unavailable' }, 400)
   }
 
-  const prices = new Map(availableProducts.map((product) => [product.id, product.price]))
-  const itemRows = [...quantities].map(([id, quantity]) => {
-    const price = prices.get(id)
-    if (price === undefined) throw new Error('Validated order product is missing from the price list')
-    return { id, quantity, price }
+  const productsById = new Map(availableProducts.map((product) => [product.id, product]))
+  const itemRows: PricedItem[] = [...quantities].map(([id, quantity]) => {
+    const product = productsById.get(id)
+    if (!product) throw new Error('Validated order product is missing from the price list')
+    const priceOnRequest = product.price_on_request === 1
+    return { id, name: product.name, quantity, price: priceOnRequest ? 0 : product.price, priceOnRequest }
   })
   const total = itemRows.reduce((sum, item) => sum + item.price * item.quantity, 0)
   if (!Number.isFinite(total) || total > 1_000_000_000_000) return c.json({ error: 'Order total is invalid' }, 400)
+  const priceOnRequest = itemRows.some((item) => item.priceOnRequest)
 
   const orderId = crypto.randomUUID()
   const statements = [
@@ -83,12 +132,25 @@ orders.post('/', async (c) => {
       .bind(crypto.randomUUID(), null, 'create_order', orderId),
   ]
   await c.env.DB.batch(statements)
-  return c.json({ id: orderId }, 201)
+
+  const reference = referenceFor(orderId)
+  return c.json({
+    id: orderId,
+    reference,
+    total: priceOnRequest ? null : total,
+    price_on_request: priceOnRequest,
+    whatsapp_url: orderWhatsAppUrl(c.env, name, reference, itemRows),
+  }, 201)
 })
 
 orders.get('/', requireAuth, requireAdmin, async (c) => {
   const rows = await c.env.DB.prepare(
-    'SELECT id,customer_name,customer_email,customer_phone,address,total,status,created_at FROM orders ORDER BY created_at DESC LIMIT 500',
+    `SELECT o.id,o.customer_name,o.customer_email,o.customer_phone,o.address,o.total,o.status,o.created_at,
+       EXISTS(
+         SELECT 1 FROM order_items oi JOIN products p ON p.id=oi.product_id
+         WHERE oi.order_id=o.id AND p.price_on_request=1
+       ) AS price_on_request
+     FROM orders o ORDER BY o.created_at DESC LIMIT 500`,
   ).all()
   return c.json(rows.results ?? [])
 })
@@ -100,7 +162,9 @@ orders.get('/:id', requireAuth, requireAdmin, async (c) => {
   ).bind(id).first()
   if (!order) return c.json({ error: 'Not found' }, 404)
   const items = await c.env.DB.prepare(
-    'SELECT oi.id,oi.product_id,COALESCE(p.name,\'Unavailable product\') AS product_name,oi.quantity,oi.price FROM order_items oi LEFT JOIN products p ON p.id=oi.product_id WHERE oi.order_id=?',
+    `SELECT oi.id,oi.product_id,COALESCE(p.name,'Unavailable product') AS product_name,oi.quantity,oi.price,
+       COALESCE(p.price_on_request,0) AS price_on_request
+     FROM order_items oi LEFT JOIN products p ON p.id=oi.product_id WHERE oi.order_id=?`,
   ).bind(id).all()
   return c.json({ ...order, items: items.results ?? [] })
 })

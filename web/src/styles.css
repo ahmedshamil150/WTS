@@ -2768,7 +2768,8 @@ p {
 }
 
 .store-enquiry-form label,
-.store-repair-form label {
+.store-repair-form label,
+.store-order-form label {
   display: grid;
   gap: 6px;
   color: #46595d;
@@ -2781,7 +2782,8 @@ p {
 .store-enquiry-form textarea,
 .store-repair-form input,
 .store-repair-form select,
-.store-repair-form textarea {
+.store-repair-form textarea,
+.store-order-form input {
   width: 100%;
   min-height: 42px;
   border: 1px solid #dce5df;
@@ -2799,7 +2801,8 @@ p {
 .store-enquiry-form textarea:focus,
 .store-repair-form input:focus,
 .store-repair-form select:focus,
-.store-repair-form textarea:focus {
+.store-repair-form textarea:focus,
+.store-order-form input:focus {
   border-color: #7ea995;
   box-shadow: 0 0 0 3px rgba(93, 145, 119, .12);
 }
@@ -2810,7 +2813,8 @@ p {
 }
 
 .store-enquiry-form .store-button,
-.store-repair-form .store-button {
+.store-repair-form .store-button,
+.store-order-form .store-button {
   justify-self: start;
 }
 
@@ -2864,6 +2868,57 @@ p {
 
 .store-enquiry-revealed .store-detail-actions {
   margin-top: 4px;
+}
+
+.store-order-panel {
+  margin-top: 20px;
+  border-top: 1px solid #dce9e0;
+  padding-top: 18px;
+}
+
+.store-order-panel h3 {
+  margin: 6px 0 8px;
+  color: #243a3d;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -.02em;
+}
+
+.store-order-panel > p:not(.store-eyebrow) {
+  max-width: 520px;
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.store-order-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.store-order-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.store-order-form-actions .store-button {
+  justify-self: auto;
+}
+
+.store-order-placed .store-order-total {
+  margin: 0 0 14px !important;
+  color: #3b7567 !important;
+  font-size: 11px !important;
+  font-weight: 600;
+}
+
+.store-order-placed .store-detail-actions {
+  margin-top: 0;
 }
 
 .store-repair-form-layout {

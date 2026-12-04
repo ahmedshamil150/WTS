@@ -45,9 +45,9 @@ export default function Dashboard({ onNavigate }: { onNavigate: (section: Summar
           <span className="admin-stat-meta">{counts?.activeProducts ?? 0} active in the catalog</span>
         </button>
         <button className="admin-stat-card" type="button" onClick={() => onNavigate('orders')}>
-          <span className="admin-stat-label">Orders</span>
+          <span className="admin-stat-label">Order requests</span>
           <strong>{loading ? '—' : counts?.orders ?? 0}</strong>
-          <span className="admin-stat-meta">{counts?.pendingOrders ?? 0} need attention</span>
+          <span className="admin-stat-meta">{counts?.pendingOrders ?? 0} awaiting confirmation</span>
         </button>
         <button className="admin-stat-card" type="button" onClick={() => onNavigate('repairs')}>
           <span className="admin-stat-label">Repair requests</span>
@@ -64,13 +64,13 @@ export default function Dashboard({ onNavigate }: { onNavigate: (section: Summar
       <section className="admin-panel">
         <div className="admin-panel-heading">
           <div>
-            <h2>Recent orders</h2>
-            <p>Your latest customer activity.</p>
+            <h2>Recent order requests</h2>
+            <p>Your latest customer requests.</p>
           </div>
-          <button className="admin-text-button" type="button" onClick={() => onNavigate('orders')}>View all orders</button>
+          <button className="admin-text-button" type="button" onClick={() => onNavigate('orders')}>View all order requests</button>
         </div>
-        {loading ? <div className="admin-empty">Loading recent orders...</div> : !summary?.recentOrders.length ? (
-          <div className="admin-empty">No orders yet.</div>
+        {loading ? <div className="admin-empty">Loading recent order requests...</div> : !summary?.recentOrders.length ? (
+          <div className="admin-empty">No order requests yet.</div>
         ) : (
           <div className="admin-table-wrap">
             <table className="admin-table">
@@ -83,7 +83,7 @@ export default function Dashboard({ onNavigate }: { onNavigate: (section: Summar
                     <td className="admin-mono">#{order.id.slice(0, 8)}</td>
                     <td>{order.customer_name}</td>
                     <td>{formatDate(order.created_at)}</td>
-                    <td>{formatMoney(order.total)}</td>
+                    <td>{order.price_on_request === 1 ? 'On request' : formatMoney(order.total)}</td>
                     <td><span className={`admin-status status-${order.status}`}>{order.status}</span></td>
                   </tr>
                 ))}

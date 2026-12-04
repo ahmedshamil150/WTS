@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { ApiError, api } from '../../api'
 import type { Product } from '../../admin/types'
+import OrderRequest from '../OrderRequest'
 import {
   categoryHref,
   categoryName,
@@ -136,6 +137,7 @@ function EnquiryGate({ product }: { product: Product }) {
           </a>
           <a className="store-text-link" href={contactDetails.phones[0].href}>Call {contactDetails.phones[0].label}</a>
         </div>
+        <OrderRequest product={product} contact={contact} />
         <p className="store-enquiry-footnote">We will reply to {contact.phone}. <button type="button" className="store-text-button" onClick={updateDetails}>Update my details</button></p>
       </div>
     )

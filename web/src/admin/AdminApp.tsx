@@ -18,7 +18,7 @@ const sections = [
   { id: 'products', label: 'Products', group: 'STORE' },
   { id: 'enquiries', label: 'Product enquiries', group: 'STORE' },
   { id: 'repairs', label: 'Repair requests', group: 'STORE' },
-  { id: 'orders', label: 'Orders', group: 'STORE' },
+  { id: 'orders', label: 'Order requests', group: 'STORE' },
   { id: 'images', label: 'Image library', group: 'STORE' },
   { id: 'users', label: 'Team access', group: 'ACCOUNT' },
   { id: 'activity', label: 'Activity log', group: 'ACCOUNT' },

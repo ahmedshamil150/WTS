@@ -66,7 +66,7 @@ The admin panel lives at `/admin`. It uses the Worker API, D1 and R2 to manage:
 - Products: create, edit, activate/deactivate, archive, optional pricing, specifications and multi-image galleries
 - Product enquiries: visitors who shared a name and number before the WhatsApp link was revealed
 - Repair requests: view, update status, keep internal notes and resend notification emails
-- Orders: filter, view line items, update status
+- Orders: review order requests, see customer/source details and update status
 - Image library: upload, preview, delete (linked images are protected)
 - Team access: create admins/staff, change roles, deactivate accounts
 - Activity log: audit trail for every mutation
@@ -96,12 +96,25 @@ the `users` table is empty.
 | POST | `/api/repairs` | none | Submit a repair request and trigger notifications |
 | GET/PATCH | `/api/repairs…` | admin | Review/update repair requests |
 | POST | `/api/repairs/:id/notify` | admin | Resend repair notification emails |
-| POST | `/api/orders` | none | Place an order (server-priced) |
-| GET/PATCH | `/api/orders…` | admin | Review/update orders |
+| POST | `/api/orders` | none | Submit an order request and return a reference + WhatsApp link (no payment) |
+| GET/PATCH | `/api/orders…` | admin | Review/update order requests |
 | GET/POST | `/api/images…` | auth/admin | Image library |
 | GET | `/api/images/:id/public` | none | Image used by an active product |
 | GET/POST/PATCH/DELETE | `/api/users…` | admin | Team accounts |
 | GET | `/api/admin/summary`, `/api/admin/audit` | admin | Dashboard + audit |
+
+## Order requests
+
+The storefront stays enquiry-led: there is no cart, checkout or online payment.
+After a visitor shares their name and phone on a product page, they can send an
+order request for a quantity. The request is saved to D1 and appears under
+**Admin → Order requests** with a reference such as `C325D69A`.
+
+Fixed-price products show an indicative total. Price-on-request products keep a
+zero line price and display **On request** in the admin panel. The customer is
+handed to WhatsApp to confirm price, availability and delivery. A submitted
+request is remembered per product in localStorage under
+`wts:product-order:<productId>`.
 
 ## Repair email notifications
 

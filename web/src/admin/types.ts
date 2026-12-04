@@ -25,6 +25,7 @@ export interface OrderItem {
   product_name: string
   quantity: number
   price: number
+  price_on_request?: 0 | 1
 }
 
 export interface Order {
@@ -36,6 +37,8 @@ export interface Order {
   total: number
   status: string
   created_at: string
+  /** Present on list responses when any item in the order is priced on request. */
+  price_on_request?: 0 | 1
   items?: OrderItem[]
 }
 
@@ -102,7 +105,7 @@ export interface AdminSummary {
     newRepairJobs: number
     enquiries: number
   }
-  recentOrders: Pick<Order, 'id' | 'customer_name' | 'total' | 'status' | 'created_at'>[]
+  recentOrders: Pick<Order, 'id' | 'customer_name' | 'total' | 'status' | 'created_at' | 'price_on_request'>[]
   recentRepairs: Pick<RepairJob, 'id' | 'customer_name' | 'equipment_type' | 'status' | 'created_at'>[]
 }
 
