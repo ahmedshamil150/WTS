@@ -117,6 +117,7 @@ export default function RepairsPage() {
   }
 
   const visibleJobs = statusFilter === 'all' ? jobs : jobs.filter((job) => job.status === statusFilter)
+  const emailSkipped = jobs.some((job) => job.notification_status?.includes('skipped'))
 
   return (
     <section>
@@ -126,6 +127,7 @@ export default function RepairsPage() {
       </div>
       {error && <div className="admin-alert admin-alert-error" role="alert">{error}</div>}
       {notice && <div className="admin-alert admin-alert-success" role="status">{notice}</div>}
+      {emailSkipped && <div className="admin-alert admin-alert-info" role="status">Some repair emails were skipped because <code>RESEND_API_KEY</code> is not configured. Add the Worker secret, then open a request and choose “Resend emails”.</div>}
 
       <section className="admin-panel">
         <div className="admin-toolbar">
