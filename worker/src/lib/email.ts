@@ -49,7 +49,8 @@ export async function sendEmail(env: Env, message: EmailMessage): Promise<EmailR
       body: JSON.stringify({
         from,
         to: [message.to],
-        subject: message.subject,
+        // Keep user-supplied values from injecting extra mail headers.
+        subject: message.subject.replace(/[\r\n]+/g, ' ').slice(0, 200),
         html: message.html,
         text: message.text,
         ...(message.replyTo ? { reply_to: message.replyTo } : {}),

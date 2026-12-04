@@ -17,6 +17,7 @@ function notificationText(value: string | null): string {
   if (!value) return 'No notification attempted yet.'
   if (value.includes('skipped')) return 'Email provider is not configured (RESEND_API_KEY missing).'
   if (value.includes('failed')) return 'One or more emails failed to send. Try resending.'
+  if (value.includes('no_email')) return 'Admin notification sent. The customer did not provide an email address.'
   return 'Confirmation and admin notification emails were sent.'
 }
 

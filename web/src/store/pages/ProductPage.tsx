@@ -236,6 +236,7 @@ export default function ProductPage({ productId }: { productId: string }) {
               <span className={product.stock > 0 ? 'store-stock-dot is-available' : 'store-stock-dot'} />
               {product.stock > 0 ? 'Available to enquire' : 'Ask us about availability'}
             </div>
+            <EnquiryGate product={product} />
             {specs.length > 0 && (
               <div className="store-product-specs">
                 <h2>Specifications</h2>
@@ -249,7 +250,6 @@ export default function ProductPage({ productId }: { productId: string }) {
                 </dl>
               </div>
             )}
-            <EnquiryGate product={product} />
             <p className="store-detail-note">Our team can help you with product details and suitability for your equipment.</p>
           </div>
         </div>
