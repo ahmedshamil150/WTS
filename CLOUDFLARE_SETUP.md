@@ -64,6 +64,14 @@ there is no `ADMIN_PASSWORD_HASH` secret and no bcrypt dependency.
 
 ## 6. Deploy
 
+Push to `main`. Cloudflare's GitHub integration runs two builds automatically:
+
+- **Workers Builds: `wts`** — builds and deploys the Worker, assets and bindings to the
+  custom domain
+- **Cloudflare Pages: `wts-storefront`** — builds the static mirror and previews
+
+No GitHub Actions secrets are required. For a manual deploy:
+
 ```bash
 npm run deploy        # build + wrangler deploy (Worker, assets, D1/R2 bindings)
 ```
@@ -76,14 +84,9 @@ npm run deploy        # build + wrangler deploy (Worker, assets, D1/R2 bindings)
 - Production env: `VITE_API_BASE_URL=https://wts.<account>.workers.dev`
 - Preview env: set the same variable so preview deployments can reach the API
 
-Pushing to GitHub updates the Pages deployment. The public custom domain is served by
-the Worker, so changes reach `wellnesstechsolutions.pk` through
-`.github/workflows/deploy.yml` (or a manual `npm run deploy`), not through Pages.
-
-### GitHub Actions secrets
-
-Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` under
-Settings → Secrets and variables → Actions. The workflow never needs `JWT_SECRET`.
+Pushing to GitHub updates Pages and the Worker. The public custom domain is served by
+the Worker, so the `Workers Builds: wts` check is the one that updates
+`wellnesstechsolutions.pk`.
 
 ## 8. CORS
 

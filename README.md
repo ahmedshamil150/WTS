@@ -112,15 +112,17 @@ the API.
 npm run deploy
 ```
 
-**GitHub Actions (recommended):**
+**Automatic deployment (Cloudflare GitHub integration):**
 
-`.github/workflows/deploy.yml` type-checks, builds and deploys the Worker and its assets
-on every push to `main`. Add these repository secrets first:
+Both Cloudflare projects are connected to this repository and build on every push to
+`main`:
 
-- `CLOUDFLARE_API_TOKEN`
-- `CLOUDFLARE_ACCOUNT_ID`
+- `Workers Builds: wts` — builds and deploys the Worker + static assets to the live domain
+- `Cloudflare Pages` — builds `wts-storefront` (production and preview URLs)
 
-`JWT_SECRET` stays a Worker secret and is not needed by the workflow.
+No GitHub Actions secrets are required for this. If you ever switch to a custom Actions
+workflow, use `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` repository secrets and
+disable one of the two deploy paths so they don't race.
 
 **Pages (static mirror / preview):**
 
