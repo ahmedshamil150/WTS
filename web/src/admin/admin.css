@@ -761,3 +761,116 @@ button.admin-stat-card:hover { border-color: #a7beb2; transform: translateY(-2px
   .admin-login-card h1 { font-size: 29px; }
   .admin-security-form { padding-inline: 16px; }
 }
+
+/* Product enquiries and repair requests */
+.nav-enquiries { border-radius: 50% 50% 4px 4px; border-bottom-width: 3px; }
+.nav-repairs { border-radius: 3px; border-left-width: 3px; }
+
+.admin-panel + .admin-panel { margin-top: 20px; }
+.admin-modal-wide { width: min(780px, 100%); }
+.admin-empty-small { padding: 20px 14px; }
+
+.admin-field-label { color: #46595d; font-size: 11px; font-weight: 600; }
+.admin-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #6f7e80;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.admin-form .admin-checkbox input {
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: #315d50;
+}
+
+.admin-image-field { display: grid; gap: 9px; }
+.admin-image-upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  border: 1px dashed #d7e2dc;
+  border-radius: 7px;
+  padding: 12px;
+  background: #fafcf9;
+}
+.admin-form .admin-image-upload input[type="file"] {
+  width: auto;
+  min-height: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-size: 11px;
+}
+.admin-image-library-add { display: flex; gap: 8px; }
+.admin-image-library-add select { flex: 1; }
+.admin-image-list { display: grid; gap: 8px; }
+.admin-image-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid var(--admin-line);
+  border-radius: 7px;
+  padding: 7px;
+}
+.admin-image-thumb {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 auto;
+  border-radius: 5px;
+  background: #eef2ef;
+  object-fit: cover;
+}
+.admin-image-thumb-empty { display: block; border: 1px dashed #d5dfda; }
+.admin-image-meta { display: grid; min-width: 0; flex: 1; gap: 3px; }
+.admin-image-meta strong { color: #405357; font-size: 11px; }
+.admin-image-meta span {
+  overflow: hidden;
+  color: #8a9698;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.admin-image-actions { display: flex; align-items: center; gap: 2px; }
+.admin-image-actions .admin-inline-button:disabled { cursor: default; opacity: .35; }
+
+.admin-repair-issue {
+  margin: 0;
+  border-left: 3px solid #dbe7e0;
+  padding: 10px 14px;
+  color: #46595d;
+  background: #f8faf8;
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+.admin-enquiry-preview {
+  max-width: 260px;
+  overflow: hidden;
+  color: #7b898b;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-new { color: #35617a; background: #e9f1f6; }
+.status-in_progress { color: #856733; background: #f8f0df; }
+.status-awaiting_parts { color: #7a5d2f; background: #f7eedc; }
+.status-completed { color: #34694b; background: #e9f4ec; }
+.status-cancelled { color: #8b5353; background: #f7eaea; }
+.admin-status-select.status-new { border-color: #cfe0ea; }
+.admin-status-select.status-in_progress,
+.admin-status-select.status-awaiting_parts { border-color: #efdfb9; }
+.admin-status-select.status-completed { border-color: #cde5d3; }
+.admin-status-select.status-cancelled { border-color: #efd3d3; }
+
+@media (max-width: 540px) {
+  .admin-image-library-add { flex-direction: column; }
+  .admin-image-item { align-items: flex-start; flex-wrap: wrap; }
+  .admin-image-actions { width: 100%; justify-content: flex-end; }
+}

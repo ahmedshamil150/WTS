@@ -1,5 +1,5 @@
 import type { Product } from '../admin/types'
-import { categoryName, formatPrice, productEnquiryUrl, productImageUrl } from './storeData'
+import { categoryName, formatPrice, productImageUrl } from './storeData'
 
 export default function ProductCard({ product }: { product: Product }) {
   return (
@@ -15,7 +15,7 @@ export default function ProductCard({ product }: { product: Product }) {
         </div>
         <div className="store-product-bottom">
           <strong>{formatPrice(product.price)}</strong>
-          <a href={productEnquiryUrl(product)} target="_blank" rel="noreferrer">Enquire <span aria-hidden="true">↗</span></a>
+          <a href={`/products/${encodeURIComponent(product.id)}#enquire`}>Enquire <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </article>

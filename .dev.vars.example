@@ -3,3 +3,8 @@ JWT_SECRET=replace-me
 MAX_UPLOAD_BYTES=10485760
 # Extra browser origins allowed to call the API locally.
 ALLOWED_ORIGINS=http://localhost:5173
+# Optional repair-request email notifications (Resend).
+# RESEND_API_KEY=re_xxxxxxxxx
+# EMAIL_FROM=WTS Store <no-reply@wellnesstechsolutions.pk>
+# ADMIN_NOTIFICATION_EMAIL=wellnesstechnicalsolutions@gmail.com
+# STORE_URL=http://localhost:5173

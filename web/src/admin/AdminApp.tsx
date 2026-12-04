@@ -5,6 +5,8 @@ import ImagesPage from '../pages/Images'
 import Login from '../pages/Login'
 import OrdersPage from '../pages/Orders'
 import ProductsPage from '../pages/Products'
+import EnquiriesPage from '../pages/Enquiries'
+import RepairJobsPage from '../pages/Repairs'
 import UsersPage from '../pages/Users'
 import AccountPage from '../pages/Account'
 import AuditPage from '../pages/Audit'
@@ -14,6 +16,8 @@ import './admin.css'
 const sections = [
   { id: 'overview', label: 'Overview', group: 'STORE' },
   { id: 'products', label: 'Products', group: 'STORE' },
+  { id: 'enquiries', label: 'Product enquiries', group: 'STORE' },
+  { id: 'repairs', label: 'Repair requests', group: 'STORE' },
   { id: 'orders', label: 'Orders', group: 'STORE' },
   { id: 'images', label: 'Image library', group: 'STORE' },
   { id: 'users', label: 'Team access', group: 'ACCOUNT' },
@@ -128,6 +132,8 @@ export default function AdminApp() {
   const currentPage = () => {
     switch (section) {
       case 'products': return <ProductsPage />
+      case 'enquiries': return <EnquiriesPage />
+      case 'repairs': return <RepairJobsPage />
       case 'orders': return <OrdersPage />
       case 'images': return <ImagesPage />
       case 'users': return <UsersPage currentUserId={user.id} />

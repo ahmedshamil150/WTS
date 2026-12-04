@@ -5,15 +5,21 @@ import type { AppEnv } from '../lib/auth'
 const admin = new Hono<AppEnv>()
 
 admin.get('/summary', requireAuth, requireAdmin, async (c) => {
-  const [products, activeProducts, orders, pendingOrders, users, images, recentOrders] = await Promise.all([
+  const [products, activeProducts, orders, pendingOrders, users, images, repairJobs, newRepairJobs, enquiries, recentOrders, recentRepairs] = await Promise.all([
     c.env.DB.prepare('SELECT COUNT(*) AS count FROM products').first<{ count: number }>(),
     c.env.DB.prepare('SELECT COUNT(*) AS count FROM products WHERE active=1').first<{ count: number }>(),
     c.env.DB.prepare('SELECT COUNT(*) AS count FROM orders').first<{ count: number }>(),
     c.env.DB.prepare("SELECT COUNT(*) AS count FROM orders WHERE status='pending'").first<{ count: number }>(),
     c.env.DB.prepare('SELECT COUNT(*) AS count FROM users WHERE active=1').first<{ count: number }>(),
     c.env.DB.prepare('SELECT COUNT(*) AS count FROM images').first<{ count: number }>(),
+    c.env.DB.prepare('SELECT COUNT(*) AS count FROM repair_jobs').first<{ count: number }>(),
+    c.env.DB.prepare("SELECT COUNT(*) AS count FROM repair_jobs WHERE status='new'").first<{ count: number }>(),
+    c.env.DB.prepare('SELECT COUNT(*) AS count FROM product_enquiries').first<{ count: number }>(),
     c.env.DB.prepare(
       'SELECT id,customer_name,total,status,created_at FROM orders ORDER BY created_at DESC LIMIT 6',
+    ).all(),
+    c.env.DB.prepare(
+      "SELECT id,customer_name,equipment_type,status,created_at FROM repair_jobs ORDER BY created_at DESC LIMIT 6",
     ).all(),
   ])
   return c.json({
@@ -24,8 +30,12 @@ admin.get('/summary', requireAuth, requireAdmin, async (c) => {
       pendingOrders: pendingOrders?.count ?? 0,
       users: users?.count ?? 0,
       images: images?.count ?? 0,
+      repairJobs: repairJobs?.count ?? 0,
+      newRepairJobs: newRepairJobs?.count ?? 0,
+      enquiries: enquiries?.count ?? 0,
     },
     recentOrders: recentOrders.results ?? [],
+    recentRepairs: recentRepairs.results ?? [],
   })
 })
 

@@ -49,6 +49,11 @@ Copy `.env.example` to `.env` (never commit it) and fill in the Cloudflare value
 | `VITE_API_BASE_URL` | Pages env (production) | Worker URL used when the SPA is not same-origin |
 | `ALLOWED_ORIGINS` | `wrangler.toml` | Extra browser origins allowed to call the API (comma-separated) |
 | `MAX_UPLOAD_BYTES` | `wrangler.toml` | Image upload limit (default 10 MB) |
+| `WHATSAPP_NUMBER` | `wrangler.toml` | Company WhatsApp number used by the enquiry flow (digits only) |
+| `STORE_URL` | `wrangler.toml` | Public URL used in repair notification emails |
+| `ADMIN_NOTIFICATION_EMAIL` | `wrangler.toml` | Inbox that receives new repair requests |
+| `EMAIL_FROM` | `wrangler.toml` | Verified Resend sender address |
+| `RESEND_API_KEY` | Worker secret | Optional Resend key; repair emails are skipped until it is set |
 
 Local Vite loads `VITE_*` values from the project-root `.env` (`envDir` in
 `vite.config.ts`). Only `VITE_*` values are exposed to the browser.
@@ -57,8 +62,10 @@ Local Vite loads `VITE_*` values from the project-root `.env` (`envDir` in
 
 The admin panel lives at `/admin`. It uses the Worker API, D1 and R2 to manage:
 
-- Overview: product/order/user/image counts and recent orders
-- Products: create, edit, activate/deactivate, archive, choose images
+- Overview: product/order/repair/enquiry counts and recent activity
+- Products: create, edit, activate/deactivate, archive, optional pricing, specifications and multi-image galleries
+- Product enquiries: visitors who shared a name and number before the WhatsApp link was revealed
+- Repair requests: view, update status, keep internal notes and resend notification emails
 - Orders: filter, view line items, update status
 - Image library: upload, preview, delete (linked images are protected)
 - Team access: create admins/staff, change roles, deactivate accounts
@@ -84,12 +91,35 @@ the `users` table is empty.
 | GET | `/api/products` | none | Active products |
 | GET | `/api/products/:id` | none | Product detail |
 | POST/PATCH/DELETE | `/api/products…` | admin | Manage catalog (delete = archive) |
+| POST | `/api/enquiries` | none | Capture name/phone and return the product WhatsApp link |
+| GET | `/api/enquiries` | admin | Product enquiry leads |
+| POST | `/api/repairs` | none | Submit a repair request and trigger notifications |
+| GET/PATCH | `/api/repairs…` | admin | Review/update repair requests |
+| POST | `/api/repairs/:id/notify` | admin | Resend repair notification emails |
 | POST | `/api/orders` | none | Place an order (server-priced) |
 | GET/PATCH | `/api/orders…` | admin | Review/update orders |
 | GET/POST | `/api/images…` | auth/admin | Image library |
 | GET | `/api/images/:id/public` | none | Image used by an active product |
 | GET/POST/PATCH/DELETE | `/api/users…` | admin | Team accounts |
 | GET | `/api/admin/summary`, `/api/admin/audit` | admin | Dashboard + audit |
+
+## Repair email notifications
+
+Repair submissions are stored immediately. Two emails are then attempted in the
+background: a notification to `ADMIN_NOTIFICATION_EMAIL` and a confirmation to the
+customer (when they supplied an email) that says we will contact them soon.
+
+Delivery uses [Resend](https://resend.com). Configure it on the Worker:
+
+```bash
+npx wrangler secret put RESEND_API_KEY
+```
+
+Then verify the sending domain in Resend and update `EMAIL_FROM` in `wrangler.toml` to a
+sender on that domain (for example `WTS Store <no-reply@wellnesstechsolutions.pk>`).
+Until a key is configured, submissions still succeed and the admin panel shows the
+notification as skipped. The admin can resend from the repair detail dialog after the
+key is added.
 
 ## CORS
 

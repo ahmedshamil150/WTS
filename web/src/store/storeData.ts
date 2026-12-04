@@ -61,17 +61,32 @@ export function categoryImage(category: string | null): string {
   return '/machines.webp'
 }
 
-export function productImageUrl(product: Product): string {
-  const image = product.image_url?.replace(
+function resolveImageUrl(image: string): string {
+  const normalized = image.replace(
     /\/api\/images\/([^/]+)\/raw(?=$|[?#])/,
     '/api/images/$1/public',
   )
-  if (!image) return categoryImage(product.category)
-  if (/^https?:\/\//i.test(image)) return image
-  return image.startsWith('/api/') ? getApiUrl(image) : image
+  if (/^https?:\/\//i.test(normalized)) return normalized
+  return normalized.startsWith('/api/') ? getApiUrl(normalized) : normalized
 }
 
-export function formatPrice(value: number): string {
+/** All gallery images for a product, with a category fallback for older rows. */
+export function productImageUrls(product: Product): string[] {
+  const gallery = product.images?.length
+    ? product.images
+    : product.image_url
+      ? [product.image_url]
+      : []
+  const resolved = gallery.filter(Boolean).map(resolveImageUrl)
+  return resolved.length ? resolved : [categoryImage(product.category)]
+}
+
+export function productImageUrl(product: Product): string {
+  return productImageUrls(product)[0]
+}
+
+export function formatPrice(value: number | null | undefined): string {
+  if (value === null || value === undefined || !Number.isFinite(value)) return 'Price on request'
   return new Intl.NumberFormat('en-PK', {
     style: 'currency',
     currency: 'PKR',
@@ -79,9 +94,11 @@ export function formatPrice(value: number): string {
   }).format(value)
 }
 
-export function productEnquiryUrl(product: Product): string {
-  const message = `Hello, I would like to enquire about ${product.name}.`
-  return `https://wa.me/${contactDetails.whatsapp}?text=${encodeURIComponent(message)}`
+export function productEnquiryUrl(product: Product, name?: string): string {
+  const message = name
+    ? `Hello, I'm ${name}. I would like to discuss ${product.name}.`
+    : `Hello, I would like to enquire about ${product.name}.`
+  return generalEnquiryUrl(message)
 }
 
 export function generalEnquiryUrl(message = 'Hello, I would like to enquire about your products and services.'): string {

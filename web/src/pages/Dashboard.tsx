@@ -3,7 +3,7 @@ import { api } from '../api'
 import type { AdminSummary } from '../admin/types'
 import { errorMessage, formatDate, formatMoney } from '../admin/format'
 
-type SummaryDestination = 'products' | 'orders' | 'images'
+type SummaryDestination = 'products' | 'orders' | 'images' | 'repairs' | 'enquiries'
 
 export default function Dashboard({ onNavigate }: { onNavigate: (section: SummaryDestination) => void }) {
   const [summary, setSummary] = useState<AdminSummary | null>(null)
@@ -49,16 +49,16 @@ export default function Dashboard({ onNavigate }: { onNavigate: (section: Summar
           <strong>{loading ? '—' : counts?.orders ?? 0}</strong>
           <span className="admin-stat-meta">{counts?.pendingOrders ?? 0} need attention</span>
         </button>
-        <button className="admin-stat-card" type="button" onClick={() => onNavigate('images')}>
-          <span className="admin-stat-label">Images stored</span>
-          <strong>{loading ? '—' : counts?.images ?? 0}</strong>
-          <span className="admin-stat-meta">Saved in your image library</span>
+        <button className="admin-stat-card" type="button" onClick={() => onNavigate('repairs')}>
+          <span className="admin-stat-label">Repair requests</span>
+          <strong>{loading ? '—' : counts?.repairJobs ?? 0}</strong>
+          <span className="admin-stat-meta">{counts?.newRepairJobs ?? 0} new requests to review</span>
         </button>
-        <div className="admin-stat-card admin-stat-static">
-          <span className="admin-stat-label">Team members</span>
-          <strong>{loading ? '—' : counts?.users ?? 0}</strong>
-          <span className="admin-stat-meta">Active store accounts</span>
-        </div>
+        <button className="admin-stat-card" type="button" onClick={() => onNavigate('enquiries')}>
+          <span className="admin-stat-label">Product enquiries</span>
+          <strong>{loading ? '—' : counts?.enquiries ?? 0}</strong>
+          <span className="admin-stat-meta">Leads captured before WhatsApp</span>
+        </button>
       </div>
 
       <section className="admin-panel">
@@ -85,6 +85,36 @@ export default function Dashboard({ onNavigate }: { onNavigate: (section: Summar
                     <td>{formatDate(order.created_at)}</td>
                     <td>{formatMoney(order.total)}</td>
                     <td><span className={`admin-status status-${order.status}`}>{order.status}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
+      <section className="admin-panel">
+        <div className="admin-panel-heading">
+          <div>
+            <h2>Recent repair requests</h2>
+            <p>The latest support requests from the storefront.</p>
+          </div>
+          <button className="admin-text-button" type="button" onClick={() => onNavigate('repairs')}>View all requests</button>
+        </div>
+        {loading ? <div className="admin-empty">Loading repair requests...</div> : !summary?.recentRepairs.length ? (
+          <div className="admin-empty">No repair requests yet.</div>
+        ) : (
+          <div className="admin-table-wrap">
+            <table className="admin-table">
+              <thead><tr><th>Reference</th><th>Customer</th><th>Equipment</th><th>Date</th><th>Status</th></tr></thead>
+              <tbody>
+                {summary.recentRepairs.map((job) => (
+                  <tr key={job.id}>
+                    <td className="admin-mono">{job.id.slice(0, 8).toUpperCase()}</td>
+                    <td>{job.customer_name}</td>
+                    <td>{job.equipment_type}</td>
+                    <td>{formatDate(job.created_at)}</td>
+                    <td><span className={`admin-status status-${job.status}`}>{job.status.replace(/_/g, ' ')}</span></td>
                   </tr>
                 ))}
               </tbody>

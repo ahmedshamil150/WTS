@@ -6,6 +6,8 @@ import imageRoutes from './routes/images'
 import userRoutes from './routes/users'
 import productRoutes from './routes/products'
 import orderRoutes from './routes/orders'
+import enquiryRoutes from './routes/enquiries'
+import repairRoutes from './routes/repairs'
 import adminRoutes from './routes/admin'
 
 const app = new Hono<{ Bindings: Env }>()
@@ -78,6 +80,8 @@ app.route('/api/images', imageRoutes)
 app.route('/api/users', userRoutes)
 app.route('/api/products', productRoutes)
 app.route('/api/orders', orderRoutes)
+app.route('/api/enquiries', enquiryRoutes)
+app.route('/api/repairs', repairRoutes)
 app.route('/api/admin', adminRoutes)
 
 // Unknown API routes must return JSON, never the SPA shell.

@@ -46,10 +46,16 @@ Set these on the Worker (not in git):
 
 ```bash
 npx wrangler secret put JWT_SECRET
+# Optional: repair-request notification emails via Resend
+npx wrangler secret put RESEND_API_KEY
 ```
 
-`MAX_UPLOAD_BYTES`, `ENVIRONMENT` and `ALLOWED_ORIGINS` are plain vars in
-`wrangler.toml`.
+`MAX_UPLOAD_BYTES`, `ENVIRONMENT`, `ALLOWED_ORIGINS`, `WHATSAPP_NUMBER`, `STORE_URL`,
+`ADMIN_NOTIFICATION_EMAIL` and `EMAIL_FROM` are plain vars in `wrangler.toml`.
+
+For Resend, verify the sending domain and set `EMAIL_FROM` to a sender on it. Without
+`RESEND_API_KEY`, repair requests are still saved and visible in the admin panel; the
+notification is marked as skipped.
 
 ## 5. Database migrations
 
@@ -57,6 +63,10 @@ npx wrangler secret put JWT_SECRET
 npm run db:migrate:local
 npm run db:migrate:remote
 ```
+
+`migrations/0003_enquiries_repairs.sql` adds optional product pricing, specifications,
+multi-image galleries, product enquiry leads and repair jobs. It is additive and keeps
+existing product prices and images.
 
 The first administrator is created from `/admin` while the `users` table is empty.
 Passwords are hashed with PBKDF2-SHA256 (100k iterations) and sessions use signed JWTs;

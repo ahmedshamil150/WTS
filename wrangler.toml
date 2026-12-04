@@ -23,3 +23,12 @@ ENVIRONMENT = "production"
 # Browser origins allowed to call the API (comma-separated). The Pages
 # project and local dev origins are also allowed in code.
 ALLOWED_ORIGINS = "https://wts-storefront.pages.dev,https://wellnesstechsolutions.pk,https://www.wellnesstechsolutions.pk"
+# Company WhatsApp number in international format, digits only.
+WHATSAPP_NUMBER = "923235599943"
+# Public site URL and inbox used by repair-job notification emails.
+STORE_URL = "https://wellnesstechsolutions.pk"
+ADMIN_NOTIFICATION_EMAIL = "wellnesstechnicalsolutions@gmail.com"
+# Must be a sender verified in Resend. Change after verifying the domain.
+EMAIL_FROM = "WTS Store <onboarding@resend.dev>"
+# RESEND_API_KEY is a secret, not a var. Set it with:
+#   npx wrangler secret put RESEND_API_KEY

@@ -8,8 +8,11 @@ export interface Product {
   id: string
   name: string
   description: string | null
-  price: number
+  price: number | null
+  price_on_request: boolean
+  specs: string | null
   image_url: string | null
+  images: string[]
   category: string | null
   stock: number
   active: number
@@ -54,6 +57,39 @@ export interface StoreUser {
   updated_at: string
 }
 
+export interface ProductEnquiry {
+  id: string
+  product_id: string
+  product_name: string
+  name: string
+  phone: string
+  message: string | null
+  contact_count: number
+  created_at: string
+  updated_at: string
+}
+
+export type RepairStatus = 'new' | 'in_progress' | 'awaiting_parts' | 'completed' | 'cancelled'
+
+export interface RepairJob {
+  id: string
+  customer_name: string
+  customer_phone: string
+  customer_email: string | null
+  equipment_type: string
+  brand_model: string | null
+  issue: string
+  location: string | null
+  preferred_contact: string
+  status: RepairStatus
+  admin_notes: string | null
+  admin_notified_at: string | null
+  customer_notified_at: string | null
+  notification_status: string | null
+  created_at: string
+  updated_at: string
+}
+
 export interface AdminSummary {
   counts: {
     products: number
@@ -62,8 +98,12 @@ export interface AdminSummary {
     pendingOrders: number
     users: number
     images: number
+    repairJobs: number
+    newRepairJobs: number
+    enquiries: number
   }
   recentOrders: Pick<Order, 'id' | 'customer_name' | 'total' | 'status' | 'created_at'>[]
+  recentRepairs: Pick<RepairJob, 'id' | 'customer_name' | 'equipment_type' | 'status' | 'created_at'>[]
 }
 
 export interface AuditEntry {

@@ -77,10 +77,16 @@ images.get('/:id/public', async (c) => {
   const id = c.req.param('id')
   const rawPath = `/api/images/${id}/raw`
   const publicPath = `/api/images/${id}/public`
-  const referenced = await c.env.DB.prepare(
-    'SELECT id FROM products WHERE active=1 AND (instr(image_url, ?) > 0 OR instr(image_url, ?) > 0) LIMIT 1',
-  ).bind(rawPath, publicPath).first()
-  if (!referenced) return c.json({ error: 'Not found' }, 404)
+  const [productReference, galleryReference] = await Promise.all([
+    c.env.DB.prepare(
+      'SELECT id FROM products WHERE active=1 AND (instr(image_url, ?) > 0 OR instr(image_url, ?) > 0) LIMIT 1',
+    ).bind(rawPath, publicPath).first(),
+    c.env.DB.prepare(
+      `SELECT pi.id FROM product_images pi JOIN products p ON p.id=pi.product_id
+       WHERE p.active=1 AND (instr(pi.image_url, ?) > 0 OR instr(pi.image_url, ?) > 0) LIMIT 1`,
+    ).bind(rawPath, publicPath).first(),
+  ])
+  if (!productReference && !galleryReference) return c.json({ error: 'Not found' }, 404)
 
   const row = await c.env.DB.prepare('SELECT r2_key,mime_type FROM images WHERE id=?').bind(id).first<{ r2_key: string; mime_type: string }>()
   if (!row) return c.json({ error: 'Not found' }, 404)
@@ -99,10 +105,19 @@ images.delete('/:id', requireAuth, requireAdmin, async (c) => {
   const id = c.req.param('id')
   const row = await c.env.DB.prepare('SELECT r2_key FROM images WHERE id = ?').bind(id).first<{ r2_key: string }>()
   if (!row) return c.json({ error: 'Not found' }, 404)
-  const referenced = await c.env.DB.prepare(
-    'SELECT id FROM products WHERE instr(image_url, ?) > 0 OR instr(image_url, ?) > 0 LIMIT 1',
-  ).bind(`/api/images/${id}/raw`, `/api/images/${id}/public`).first()
-  if (referenced) return c.json({ error: 'This image is linked to a product. Change the product image before deleting it.' }, 409)
+  const rawPath = `/api/images/${id}/raw`
+  const publicPath = `/api/images/${id}/public`
+  const [productReference, galleryReference] = await Promise.all([
+    c.env.DB.prepare(
+      'SELECT id FROM products WHERE instr(image_url, ?) > 0 OR instr(image_url, ?) > 0 LIMIT 1',
+    ).bind(rawPath, publicPath).first(),
+    c.env.DB.prepare(
+      'SELECT id FROM product_images WHERE instr(image_url, ?) > 0 OR instr(image_url, ?) > 0 LIMIT 1',
+    ).bind(rawPath, publicPath).first(),
+  ])
+  if (productReference || galleryReference) {
+    return c.json({ error: 'This image is linked to a product. Remove it from the product gallery before deleting it.' }, 409)
+  }
   await c.env.IMAGES.delete(row.r2_key)
   await c.env.DB.batch([
     c.env.DB.prepare('DELETE FROM images WHERE id = ?').bind(id),
