@@ -2640,10 +2640,16 @@ p {
 }
 
 /* Product gallery, specifications and enquiry capture */
+.store-product-detail {
+  align-items: start;
+}
+
 .store-product-gallery {
   display: grid;
   min-width: 0;
   gap: 12px;
+  position: sticky;
+  top: 96px;
 }
 
 .store-product-thumbs {
@@ -2948,6 +2954,10 @@ p {
 @media (max-width: 900px) {
   .store-repair-form-layout {
     grid-template-columns: 1fr;
+  }
+
+  .store-product-gallery {
+    position: static;
   }
 }
 
