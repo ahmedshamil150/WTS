@@ -1,15 +1,9 @@
 import { getApiUrl } from '../api'
 import type { Product } from '../admin/types'
+import { contactDetails } from '../../../shared/site'
+import { slugify } from '../../../shared/slugs'
 
-export const contactDetails = {
-  email: 'wellnesstechnicalsolutions@gmail.com',
-  phones: [
-    { label: '+92 51 5167348', href: 'tel:+92515167348' },
-    { label: '+92 323 5599943', href: 'tel:+923235599943' },
-  ],
-  whatsapp: '923235599943',
-  address: 'House No 615-D, Ground Portion, Near Muhammadi Masjid, Lane No. 05, Peshawar Road, Rawalpindi, Pakistan',
-}
+export { contactDetails, slugify }
 
 export const featuredCategories = [
   {
@@ -37,10 +31,6 @@ export const featuredCategories = [
     description: 'Practical accessories and supplies for diagnostic imaging.',
   },
 ] as const
-
-export function slugify(value: string): string {
-  return value.trim().toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-}
 
 export function categoryHref(category: string): string {
   return `/products/category/${encodeURIComponent(slugify(category))}`

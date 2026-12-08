@@ -19,6 +19,10 @@ export default defineConfig({
     },
   },
   server: {
+    fs: {
+      // The shared SEO/content modules live outside Vite's `web` root.
+      allow: ['..'],
+    },
     proxy: {
       '/api': 'http://localhost:8787',
     },

@@ -16,6 +16,10 @@ bucket_name = "wts-images"
 binding = "ASSETS"
 directory = "./dist"
 not_found_handling = "single-page-application"
+# The home and SPA shells exist as real files, so the Worker must run first to
+# inject route-specific SEO tags. Requests that are not HTML pass straight
+# through to the ASSETS binding.
+run_worker_first = true
 
 [vars]
 MAX_UPLOAD_BYTES = "10485760"

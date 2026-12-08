@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { ApiError, api } from '../../api'
 import type { Product } from '../../admin/types'
+import { productPath, slugify } from '../../../../shared/slugs'
+import { breadcrumbSchema, productSchema } from '../../../../shared/structuredData'
 import OrderRequest from '../OrderRequest'
+import { absoluteUrl, useSeo } from '../seo'
 import {
   categoryHref,
   categoryName,
@@ -187,6 +190,44 @@ export default function ProductPage({ productId }: { productId: string }) {
 
   const images = useMemo(() => product ? productImageUrls(product) : [], [product])
   const specs = useMemo(() => parseSpecs(product?.specs ?? ''), [product?.specs])
+
+  const seoDescription = product
+    ? (product.description?.trim() ||
+        `${product.name} available through Wellness Technical Solutions in Pakistan. Enquire about pricing, compatibility and availability.`)
+    : 'Product details from Wellness Technical Solutions in Pakistan.'
+
+  useSeo({
+    title: product ? `${product.name} | WTS Pakistan` : 'Product details | Wellness Technical Solutions',
+    description: seoDescription,
+    canonicalPath: product ? productPath(product) : `/products/${encodeURIComponent(productId)}`,
+    image: images[0] ? absoluteUrl(images[0]) : undefined,
+    type: 'product',
+    robots: product ? undefined : 'noindex, follow',
+    jsonLd: product
+      ? [
+          productSchema({
+            id: product.id,
+            name: product.name,
+            description: seoDescription,
+            url: absoluteUrl(productPath(product)),
+            images: images.map(absoluteUrl),
+            category: product.category,
+            price: product.price,
+            priceOnRequest: product.price === null,
+            inStock: product.stock > 0,
+            specs: product.specs,
+          }),
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Products', path: '/products' },
+            ...(product.category
+              ? [{ name: product.category, path: `/products/category/${encodeURIComponent(slugify(product.category))}` }]
+              : []),
+            { name: product.name, path: productPath(product) },
+          ]),
+        ]
+      : [],
+  })
 
   useEffect(() => {
     if (!product || window.location.hash !== '#enquire') return

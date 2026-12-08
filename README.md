@@ -21,6 +21,18 @@ ultrasound machines, probes, spare parts, accessories and repair services in Pak
 > A push to GitHub updates `wts-storefront.pages.dev`, but the live domain only changes
 > after `npm run deploy` (or a GitHub Action that runs it). Pick one deploy path and keep it.
 
+## SEO
+
+Full SEO implementation notes live in [`SEO.md`](./SEO.md). In short:
+
+- The Worker injects route-specific titles, descriptions, canonicals, Open Graph tags and JSON-LD before sending HTML.
+- `/robots.txt` and a D1-backed `/sitemap.xml` are served by the Worker.
+- Service pages, a guides hub and four long-form guides target Pakistan ultrasound repair, probe, maintenance and pricing searches.
+- `npm run build` is still the only frontend build step; no separate prerender step is required.
+
+Google Search Console and Bing Webmaster Tools still need the domain owner to verify the
+property and submit `https://wellnesstechsolutions.pk/sitemap.xml`.
+
 ## Commands
 
 ```bash

@@ -1,7 +1,14 @@
 import { contactDetails, generalEnquiryUrl } from '../storeData'
+import { useSeo } from '../seo'
 
 export default function ContactPage() {
   const mapUrl = `https://maps.google.com/?q=${encodeURIComponent(contactDetails.address)}`
+  useSeo({
+    title: 'Contact WTS | Ultrasound Equipment & Repair in Pakistan',
+    description:
+      'Contact Wellness Technical Solutions in Rawalpindi for ultrasound equipment, probes, spare parts and repair support. Call +92 51 5167348 or +92 323 5599943.',
+    canonicalPath: '/contact',
+  })
 
   return (
     <section className="store-page-section store-contact-page">

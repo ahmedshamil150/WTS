@@ -1,11 +1,32 @@
 import { useMemo, useState } from 'react'
+import { breadcrumbSchema, itemListSchema } from '../../../../shared/structuredData'
 import ProductGrid from '../ProductGrid'
 import { categoryHref, categoryName, featuredCategories, slugify } from '../storeData'
+import { useSeo } from '../seo'
 import { useProducts } from '../useProducts'
 
 export default function ProductsPage() {
   const catalog = useProducts()
-  const [query, setQuery] = useState('')
+  useSeo({
+    title: 'Ultrasound Machines, Probes & Spare Parts in Pakistan | WTS',
+    description:
+      'Browse ultrasound machines, probes and transducers, spare parts and accessories available through Wellness Technical Solutions in Pakistan. Request pricing and availability.',
+    canonicalPath: '/products',
+    image: '/machines.webp',
+    jsonLd: [
+      itemListSchema('Ultrasound equipment categories', [
+        { name: 'Ultrasound machines', path: '/products/category/machines' },
+        { name: 'Ultrasound probes & transducers', path: '/products/category/probes' },
+        { name: 'Ultrasound spare parts', path: '/products/category/spare-parts' },
+        { name: 'Ultrasound accessories', path: '/products/category/accessories' },
+      ]),
+      breadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Products', path: '/products' },
+      ]),
+    ],
+  })
+  const [query, setQuery] = useState(() => new URLSearchParams(window.location.search).get('q') ?? '')
   const categories = useMemo(() => {
     const databaseCategories = catalog.products
       .map((product) => product.category)
@@ -23,7 +44,7 @@ export default function ProductsPage() {
     <section className="store-page-section">
       <div className="store-container">
         <div className="store-page-heading">
-          <div><p className="store-eyebrow">WTS PRODUCT CATALOG</p><h1>Products & equipment</h1><p>Browse ultrasound machines, probes, parts and accessories. Contact our team for specifications and availability.</p></div>
+          <div><p className="store-eyebrow">WTS PRODUCT CATALOG</p><h1>Ultrasound machines & parts</h1><p>Browse ultrasound machines, probes, spare parts and accessories available in Pakistan. Contact our team for specifications, compatibility and current pricing.</p></div>
           <span className="store-heading-count">{catalog.loading ? 'Loading catalog' : `${catalog.products.length} products`}</span>
         </div>
         <div className="store-catalog-tools">

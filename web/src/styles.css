@@ -1484,7 +1484,7 @@ p {
 .store-footer-main {
   display: grid;
   width: min(1180px, calc(100% - 64px));
-  grid-template-columns: 1.2fr .55fr 1fr;
+  grid-template-columns: 1.2fr .5fr .85fr 1fr;
   gap: 50px;
   margin-inline: auto;
   padding: 42px 0;
@@ -3031,5 +3031,389 @@ p {
   .store-product-thumb {
     width: 56px;
     height: 56px;
+  }
+}
+
+/* ---------------------------------------------------------------
+   SEO content pages (service pages and guides)
+   --------------------------------------------------------------- */
+.store-article-hero {
+  padding: 54px 0 62px;
+  background: var(--paper);
+}
+
+.store-article-hero-inner {
+  display: grid;
+  grid-template-columns: 1fr .85fr;
+  align-items: center;
+  gap: 64px;
+}
+
+.store-article-hero .store-breadcrumbs {
+  margin-bottom: 24px;
+}
+
+.store-article-hero h1 {
+  max-width: 720px;
+  margin: 0 0 18px;
+  font-family: var(--serif);
+  font-size: clamp(40px, 4.6vw, 58px);
+  font-weight: 400;
+  letter-spacing: -.045em;
+  line-height: 1.08;
+}
+
+.store-article-intro {
+  max-width: 620px;
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.store-article-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+}
+
+.store-article-image {
+  height: 340px;
+  overflow: hidden;
+  background: #e5ebe8;
+}
+
+.store-article-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.store-article-body {
+  padding-top: 68px;
+}
+
+.store-article-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: start;
+  gap: 68px;
+}
+
+.store-article-content > section {
+  margin-bottom: 40px;
+}
+
+.store-article-content h2 {
+  margin: 0 0 14px;
+  font-family: var(--serif);
+  font-size: clamp(25px, 2.4vw, 32px);
+  font-weight: 400;
+  letter-spacing: -.03em;
+  line-height: 1.18;
+}
+
+.store-article-content p {
+  margin: 0 0 14px;
+  color: #52666a;
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+.store-article-content ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  color: #52666a;
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+.store-article-content li {
+  margin-bottom: 6px;
+}
+
+.store-article-faq details,
+.store-repair-faq details {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+
+.store-article-faq details:last-child,
+.store-repair-faq details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.store-article-faq summary,
+.store-repair-faq summary {
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.store-article-faq details p,
+.store-repair-faq details p {
+  margin: 10px 0 0;
+  color: #52666a;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.store-article-aside {
+  display: grid;
+  gap: 26px;
+  position: sticky;
+  top: 106px;
+}
+
+.store-article-cta {
+  padding: 26px;
+  background: var(--paper);
+}
+
+.store-article-cta h2 {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: -.03em;
+}
+
+.store-article-cta > p:not(.store-eyebrow) {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+.store-article-cta .store-text-link {
+  display: inline-block;
+  margin-top: 14px;
+}
+
+.store-article-related h2 {
+  margin: 0 0 12px;
+  color: #78918b;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.store-article-related a {
+  display: block;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  color: #3b625c;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.store-article-related a:hover {
+  color: #397c6b;
+}
+
+/* Guides index */
+.store-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.store-guide-card {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #fff;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.store-guide-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(23, 45, 53, .08);
+}
+
+.store-guide-image {
+  min-height: 190px;
+  background: var(--paper);
+}
+
+.store-guide-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.store-guide-copy {
+  padding: 22px;
+}
+
+.store-guide-copy h2 {
+  margin: 0 0 9px;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -.03em;
+  line-height: 1.2;
+}
+
+.store-guide-copy > p:not(.store-eyebrow) {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.store-guide-service-links {
+  margin-top: 54px;
+  padding: 34px;
+  background: var(--paper);
+}
+
+.store-guide-service-links h2 {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: -.03em;
+}
+
+.store-guide-service-links > p {
+  max-width: 620px;
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+.store-guide-service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.store-guide-service-grid a {
+  padding: 15px;
+  background: #fff;
+  color: #3b625c;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.store-guide-service-grid a:hover {
+  color: #397c6b;
+}
+
+/* Repair page resources and FAQ */
+.store-repair-resources {
+  margin-top: 58px;
+}
+
+.store-repair-resources h2,
+.store-repair-faq h2 {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 400;
+  letter-spacing: -.035em;
+}
+
+.store-repair-resources > p {
+  max-width: 620px;
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+.store-repair-resource-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.store-repair-resource-grid a {
+  display: grid;
+  gap: 7px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.store-repair-resource-grid strong {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+}
+
+.store-repair-resource-grid span {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.store-repair-resource-grid a:hover span {
+  color: #397c6b;
+}
+
+.store-repair-faq {
+  margin-top: 54px;
+  padding-top: 36px;
+  border-top: 1px solid var(--line);
+}
+
+.store-repair-faq h2 {
+  margin-bottom: 18px;
+}
+
+@media (max-width: 1080px) {
+  .store-guide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .store-guide-service-grid,
+  .store-repair-resource-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .store-article-hero-inner,
+  .store-article-layout {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .store-article-aside {
+    position: static;
+  }
+
+  .store-article-image {
+    height: 280px;
+  }
+}
+
+@media (max-width: 620px) {
+  .store-guide-card {
+    grid-template-columns: 1fr;
+  }
+
+  .store-guide-image {
+    min-height: 170px;
+  }
+
+  .store-guide-service-grid,
+  .store-repair-resource-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .store-guide-service-links {
+    padding: 22px;
   }
 }

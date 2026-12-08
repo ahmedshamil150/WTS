@@ -1,6 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import { api } from '../../api'
+import { repairFaqs } from '../../../../shared/seoContent'
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../../../../shared/structuredData'
 import { contactDetails, generalEnquiryUrl } from '../storeData'
+import { useSeo } from '../seo'
 
 const serviceAreas = [
   {
@@ -55,6 +58,28 @@ export default function RepairsPage() {
   const [error, setError] = useState('')
   const [submitted, setSubmitted] = useState<{ reference: string; name: string; equipment: string } | null>(null)
 
+  useSeo({
+    title: 'Ultrasound Machine Repair Services in Pakistan | WTS',
+    description:
+      'Ultrasound machine and probe repair support in Pakistan. Share your make, model and fault for diagnosis, parts guidance and a practical repair plan from WTS.',
+    canonicalPath: '/repairs',
+    image: '/hero-3.webp',
+    jsonLd: [
+      serviceSchema({
+        name: 'Ultrasound machine repair and maintenance in Pakistan',
+        description:
+          'Ultrasound system repair, probe and transducer support, spare parts and preventive maintenance for clinics, hospitals and diagnostic centres across Pakistan.',
+        path: '/repairs',
+        serviceType: 'Ultrasound repair and maintenance',
+      }),
+      faqSchema(repairFaqs),
+      breadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Repair services', path: '/repairs' },
+      ]),
+    ],
+  })
+
   const update = (field: keyof RepairForm, value: string) => setForm((current) => ({ ...current, [field]: value }))
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
@@ -82,8 +107,8 @@ export default function RepairsPage() {
         <div className="store-container store-service-hero-inner">
           <div>
             <p className="store-eyebrow">WTS TECHNICAL SUPPORT</p>
-            <h1>Repair support<br /><em>you can reach.</em></h1>
-            <p>When medical imaging equipment needs attention, our team is here to discuss the issue and help you plan the next step.</p>
+            <h1>Ultrasound repair{' '}<br /><em>you can reach.</em></h1>
+            <p>When ultrasound equipment needs attention, our team is here to discuss the fault and help you plan the next step anywhere in Pakistan.</p>
             <a className="store-button store-button-dark" href="#repair-request">Start a repair request <span aria-hidden="true">↓</span></a>
           </div>
           <div className="store-service-image"><img src="/hero-3.webp" alt="Diagnostic imaging equipment receiving technical attention" /></div>
@@ -165,6 +190,27 @@ export default function RepairsPage() {
               <article className="store-service-card" key={service.number}>
                 <span>{service.number}</span><h3>{service.title}</h3><p>{service.description}</p>
               </article>
+            ))}
+          </div>
+
+          <div className="store-repair-resources">
+            <h2>Repair and maintenance guidance</h2>
+            <p>Read more about the faults we see, how probes are assessed and what preventive maintenance can prevent.</p>
+            <div className="store-repair-resource-grid">
+              <a href="/ultrasound-machine-repair-pakistan"><strong>Ultrasound machine repair</strong><span>Faults, diagnosis and the repair process <span aria-hidden="true">→</span></span></a>
+              <a href="/ultrasound-probe-repair-pakistan"><strong>Ultrasound probe repair</strong><span>Image artifacts, cable damage and compatibility <span aria-hidden="true">→</span></span></a>
+              <a href="/ultrasound-machine-maintenance-pakistan"><strong>Ultrasound maintenance</strong><span>Preventive checks that reduce downtime <span aria-hidden="true">→</span></span></a>
+              <a href="/ultrasound-machine-price-pakistan"><strong>Ultrasound machine price guide</strong><span>What shapes a quote in Pakistan <span aria-hidden="true">→</span></span></a>
+            </div>
+          </div>
+
+          <div className="store-repair-faq">
+            <h2>Repair questions, answered.</h2>
+            {repairFaqs.map((faq) => (
+              <details key={faq.question}>
+                <summary>{faq.question}</summary>
+                <p>{faq.answer}</p>
+              </details>
             ))}
           </div>
         </div>

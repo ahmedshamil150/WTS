@@ -9,6 +9,8 @@ import orderRoutes from './routes/orders'
 import enquiryRoutes from './routes/enquiries'
 import repairRoutes from './routes/repairs'
 import adminRoutes from './routes/admin'
+import seoRoutes from './routes/seo'
+import { injectSeo, resolveSeo } from './lib/seo'
 
 const app = new Hono<{ Bindings: Env }>()
 
@@ -84,12 +86,27 @@ app.route('/api/enquiries', enquiryRoutes)
 app.route('/api/repairs', repairRoutes)
 app.route('/api/admin', adminRoutes)
 
+// Search engine files and route-aware HTML metadata.
+app.route('/', seoRoutes)
+
 // Unknown API routes must return JSON, never the SPA shell.
 app.all('/api/*', (c) => c.json({ error: 'Not found' }, 404))
 
 // SPA fallback for the storefront and admin panel.
 app.all('*', async (c) => {
-  return c.env.ASSETS.fetch(c.req.raw)
+  const assetResponse = await c.env.ASSETS.fetch(c.req.raw)
+  const contentType = assetResponse.headers.get('content-type') ?? ''
+  if (c.req.method !== 'GET' || !contentType.includes('text/html')) {
+    return assetResponse
+  }
+
+  try {
+    const seo = await resolveSeo(new URL(c.req.url).pathname, c.env)
+    return await injectSeo(assetResponse, seo)
+  } catch (error) {
+    console.error('SEO head injection failed', error)
+    return assetResponse
+  }
 })
 
 app.onError((err, c) => {

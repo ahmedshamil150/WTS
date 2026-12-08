@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /app.html
+
+Sitemap: https://wellnesstechsolutions.pk/sitemap.xml

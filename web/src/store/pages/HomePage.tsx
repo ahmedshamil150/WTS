@@ -1,10 +1,27 @@
 import type { Product } from '../../admin/types'
+import { itemListSchema } from '../../../../shared/structuredData'
 import ProductGrid from '../ProductGrid'
 import { categoryHref, featuredCategories, generalEnquiryUrl, slugify } from '../storeData'
+import { useSeo } from '../seo'
 import { useProducts } from '../useProducts'
 
 export default function HomePage() {
   const catalog = useProducts()
+  useSeo({
+    title: 'Ultrasound Machine Repair & Equipment in Pakistan | WTS',
+    description:
+      'Wellness Technical Solutions supplies ultrasound machines, probes, spare parts and accessories, and provides ultrasound repair and maintenance across Pakistan. Call +92 323 5599943.',
+    canonicalPath: '/',
+    image: '/og-cover.jpg',
+    jsonLd: [
+      itemListSchema('Ultrasound services in Pakistan', [
+        { name: 'Ultrasound machine repair', path: '/ultrasound-machine-repair-pakistan' },
+        { name: 'Ultrasound probe repair', path: '/ultrasound-probe-repair-pakistan' },
+        { name: 'Ultrasound maintenance', path: '/ultrasound-machine-maintenance-pakistan' },
+        { name: 'Ultrasound machine price guide', path: '/ultrasound-machine-price-pakistan' },
+      ]),
+    ],
+  })
   const extraCategories = Array.from(new Set(catalog.products.map((product) => product.category).filter((category): category is string => Boolean(category))))
     .filter((category) => !featuredCategories.some((featured) => slugify(featured.category) === slugify(category)))
 
@@ -30,8 +47,8 @@ export default function HomePage() {
       <section className="store-home-hero">
         <div className="store-home-copy">
           <p className="store-eyebrow"><span /> WELLNESS TECHNICAL SOLUTIONS</p>
-          <h1>Better equipment.<br /><em>Better care.</em></h1>
-          <p>Medical imaging equipment, product support and repair services for the people who care for us.</p>
+          <h1>Ultrasound equipment.{' '}<br /><em>Repair you can reach.</em></h1>
+          <p>Ultrasound machines, probes, spare parts and repair services for clinics, hospitals and diagnostic centres across Pakistan.</p>
           <div className="store-home-actions">
             <a className="store-button store-button-dark" href="/products">Browse products <span aria-hidden="true">→</span></a>
             <a className="store-text-link" href="/repairs">Explore repair services <span aria-hidden="true">↗</span></a>

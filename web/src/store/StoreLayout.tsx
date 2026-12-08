@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { contactDetails, generalEnquiryUrl } from './storeData'
+import { hasSeo } from './seo'
 
 type StoreSection = 'home' | 'products' | 'repairs' | 'about' | 'contact'
 
@@ -23,7 +24,7 @@ export default function StoreLayout({
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
-    document.title = `${pageTitle} | Wellness Technical Solutions`
+    if (!hasSeo()) document.title = `${pageTitle} | Wellness Technical Solutions`
   }, [pageTitle])
 
   return (
@@ -79,8 +80,16 @@ export default function StoreLayout({
             <h2>Explore</h2>
             <a href="/products">All products</a>
             <a href="/repairs">Repair services</a>
+            <a href="/guides">Ultrasound guides</a>
             <a href="/about">About WTS</a>
             <a href="/contact">Contact</a>
+          </div>
+          <div>
+            <h2>Repair services</h2>
+            <a href="/ultrasound-machine-repair-pakistan">Machine repair</a>
+            <a href="/ultrasound-probe-repair-pakistan">Probe repair</a>
+            <a href="/ultrasound-machine-maintenance-pakistan">Maintenance</a>
+            <a href="/ultrasound-machine-price-pakistan">Price guide</a>
           </div>
           <div>
             <h2>Contact</h2>

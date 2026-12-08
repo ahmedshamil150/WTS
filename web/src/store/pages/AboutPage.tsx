@@ -1,6 +1,15 @@
 import { generalEnquiryUrl } from '../storeData'
+import { useSeo } from '../seo'
 
 export default function AboutPage() {
+  useSeo({
+    title: 'About Wellness Technical Solutions | Ultrasound Supplier Pakistan',
+    description:
+      'Learn about Wellness Technical Solutions, a Rawalpindi-based supplier of ultrasound machines, probes, spare parts and accessories with repair and maintenance support across Pakistan.',
+    canonicalPath: '/about',
+    image: '/home-about.webp',
+  })
+
   return (
     <>
       <section className="store-about-hero store-container">
