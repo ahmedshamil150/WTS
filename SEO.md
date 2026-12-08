@@ -59,7 +59,8 @@ appear automatically without a rebuild.
 - Guides hub links to every guide and service page
 - Category pages link to individual products using keyword-rich URLs
 - Product URLs use the form `/products/<product-name>-<uuid>`; legacy UUID URLs
-  canonicalise to the keyword-rich URL
+  canonicalise to the keyword-rich URL, and products created with older non-UUID ids
+  keep the short `/products/<id>` form
 
 ### Other on-page work
 
@@ -113,4 +114,11 @@ These steps need access to Google/Bing or the domain DNS and cannot be done from
 - `worker/src/routes/seo.ts` — `robots.txt` and `sitemap.xml` endpoints
 - `web/src/store/seo.ts` — client-side document head updates
 - `web/src/store/pages/ContentPage.tsx`, `GuidesPage.tsx` — SEO content rendering
-- `web/src/index.html` — static shell metadata
+- `web/index.html` — static shell metadata
+
+## Deployment note
+
+`wrangler.toml` sets `run_worker_first = true`. The home page and the SPA shell are real
+files in `dist`, so without it Cloudflare serves them straight from static assets and the
+Worker never gets a chance to inject route metadata. Keeping the Worker first for every
+request lets non-HTML files fall through unchanged to the `ASSETS` binding.
