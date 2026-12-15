@@ -173,6 +173,8 @@ export const servicePages: SeoContentPage[] = [
       },
     ],
     related: [
+      { label: 'Ultrasound repair in Rawalpindi', href: '/ultrasound-repair-rawalpindi' },
+      { label: 'Ultrasound repair in Islamabad', href: '/ultrasound-repair-islamabad' },
       { label: 'Ultrasound probe repair', href: '/ultrasound-probe-repair-pakistan' },
       { label: 'Ultrasound maintenance', href: '/ultrasound-machine-maintenance-pakistan' },
       { label: 'Ultrasound machine price guide', href: '/ultrasound-machine-price-pakistan' },
@@ -505,6 +507,495 @@ export const servicePages: SeoContentPage[] = [
     related: [
       { label: 'Browse ultrasound machines', href: '/products/category/machines' },
       { label: 'Ultrasound buying guide', href: '/guides/ultrasound-machine-buying-guide-pakistan' },
+      { label: 'Ultrasound machine repair', href: '/ultrasound-machine-repair-pakistan' },
+      { label: 'Contact our team', href: '/contact' },
+    ],
+  },
+  {
+    path: '/ultrasound-repair-rawalpindi',
+    kind: 'service',
+    metaTitle: 'Ultrasound Repair in Rawalpindi | WTS',
+    description:
+      'Ultrasound machine and probe repair in Rawalpindi. Local assessment, spare parts and preventive maintenance for clinics, hospitals and diagnostic centres.',
+    eyebrow: 'RAWALPINDI ULTRASOUND SUPPORT',
+    h1: 'Ultrasound repair in Rawalpindi',
+    intro:
+      'Wellness Technical Solutions is based in Rawalpindi, so clinics and diagnostic centres in the city can discuss an ultrasound fault, arrange an assessment and get practical advice without sending equipment across the country. We support machines, probes and everyday imaging accessories used across Rawalpindi.',
+    image: '/hero-3.webp',
+    imageAlt: 'Ultrasound machine repair support in Rawalpindi',
+    sections: [
+      {
+        heading: 'Local support for Rawalpindi clinics',
+        paragraphs: [
+          'Our team works from Peshawar Road and supports healthcare providers across Rawalpindi, including Satellite Town, Saddar, Chaklala, Bahria Town, DHA, Adiala Road, Scheme 3 and the Murree Road corridor. Because the city is our home base, it is usually practical to discuss the fault, review photos or video, and agree whether an on-site visit or a workshop assessment makes more sense.',
+          'We work with small clinics, standalone diagnostic centres and larger facilities that need a second opinion on a machine or probe fault. If your equipment is still under another service contract, tell us so we can avoid duplicating work.',
+        ],
+      },
+      {
+        heading: 'Faults we assess in Rawalpindi',
+        bullets: [
+          'Machines that do not power on, restart or freeze during a scan',
+          'Blank, flickering or dim displays and monitor faults',
+          'Image quality loss, artifacts or missing image elements',
+          'Probes that are not recognised, have cable damage or show dropouts',
+          'Keyboard, trackball and control panel problems',
+          'DICOM, printer, storage and network connection issues',
+          'Preventive maintenance and probe care checks',
+        ],
+      },
+      {
+        heading: 'On-site visit or workshop repair?',
+        paragraphs: [
+          'Some faults can be diagnosed at the clinic: a loose cable, a probe connector, a display setting or a power issue. Others need a workshop assessment and possibly a replacement part. After we discuss the symptoms, we explain which route is likely and what it will involve. There is no benefit in moving a machine unnecessarily, so we aim for the least disruptive option that solves the problem.',
+        ],
+      },
+      {
+        heading: 'Parts, probes and accessories',
+        paragraphs: [
+          'When a repair needs a part, we check compatibility against the machine model before ordering. We also help source replacement probes, probe holders, gel, cleaning supplies and other accessories used in daily scanning. For older systems, availability can vary, so send the model and part details early.',
+        ],
+      },
+      {
+        heading: 'Before you book a repair',
+        bullets: [
+          'Note the machine make, model and serial number',
+          'Describe the fault and when it started',
+          'Check whether another probe works on the same system',
+          'Photograph any error message, damaged cable or probe label',
+          'Tell us your area of Rawalpindi and the best contact number',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Do you visit clinics in Rawalpindi?',
+        answer:
+          'Yes, on-site support can be arranged in Rawalpindi depending on the fault and schedule. Share the machine model and symptoms so we can confirm the best approach.',
+      },
+      {
+        question: 'Can you repair a probe in Rawalpindi?',
+        answer:
+          'We assess probe faults locally and explain whether repair or replacement is the practical option. Photos of the probe label, connector and damage help us advise before you travel.',
+      },
+      {
+        question: 'How quickly can you respond?',
+        answer:
+          'Response depends on the fault, parts and current schedule. Rawalpindi and Islamabad requests are usually the easiest to arrange quickly. We confirm timing when we understand the problem.',
+      },
+      {
+        question: 'Do you support used ultrasound machines?',
+        answer:
+          'Yes. We help with used cart-based and portable systems, including fault diagnosis, parts guidance and preventive maintenance, subject to model support and part availability.',
+      },
+    ],
+    related: [
+      { label: 'Ultrasound machine repair', href: '/ultrasound-machine-repair-pakistan' },
+      { label: 'Ultrasound repair in Islamabad', href: '/ultrasound-repair-islamabad' },
+      { label: 'Ultrasound probe repair', href: '/ultrasound-probe-repair-pakistan' },
+      { label: 'Contact our team', href: '/contact' },
+    ],
+  },
+  {
+    path: '/ultrasound-repair-islamabad',
+    kind: 'service',
+    metaTitle: 'Ultrasound Repair in Islamabad | WTS',
+    description:
+      'Ultrasound machine and probe repair in Islamabad. Support for clinics in the F, G and I sectors, Blue Area and DHA, with parts guidance and maintenance.',
+    eyebrow: 'ISLAMABAD ULTRASOUND SUPPORT',
+    h1: 'Ultrasound repair in Islamabad',
+    intro:
+      'Islamabad clinics often run compact, high-use ultrasound systems where a failed probe or a display fault interrupts a full appointment list. Wellness Technical Solutions supports Islamabad practices from our Rawalpindi base, with fault review, on-site assessment where practical and workshop repair when a part or bench test is needed.',
+    image: '/hero-2.webp',
+    imageAlt: 'Ultrasound equipment service for an Islamabad clinic',
+    sections: [
+      {
+        heading: 'Support across Islamabad',
+        paragraphs: [
+          'We work with clinics, specialist practices and diagnostic centres in Blue Area, the F and G sectors, I-8, H-9, DHA, Bahria Enclave, Gulberg and surrounding areas. Being in the twin city means an Islamabad request can often be reviewed the same working day, and a visit can be planned without a long travel delay.',
+          'Private clinics, fertility practices, cardiology set-ups and general diagnostic centres each use ultrasound differently. Tell us the clinical application as well as the model, because it helps us understand which probe or setting is most likely to be involved.',
+        ],
+      },
+      {
+        heading: 'Common Islamabad service requests',
+        bullets: [
+          'A probe is not detected or only works intermittently',
+          'Image quality has dropped on one probe or across the system',
+          'The machine will not boot, restarts or shows an error message',
+          'The monitor is blank, dim or flickering',
+          'The trackball, touchscreen or keyboard is unresponsive',
+          'The system cannot send studies over DICOM or to a printer',
+          'A preventive maintenance check before a busy season',
+        ],
+      },
+      {
+        heading: 'What we need to diagnose the fault',
+        paragraphs: [
+          'A short description of the symptoms is the best starting point. Photos of the error screen, the probe label and the connector help narrow the cause. If the fault is intermittent, a short video showing what happens when the cable is moved can save a lot of guesswork. We will tell you if a visit, a workshop assessment or a simple settings change is the sensible next step.',
+        ],
+      },
+      {
+        heading: 'Repair, replacement or maintenance',
+        paragraphs: [
+          'Not every fault needs a new part. Sometimes a connector, cable or configuration issue is the cause. When a part is required, we confirm compatibility with the system before proceeding. For clinics with several machines, we can also discuss a maintenance schedule that covers probe inspection, cleaning checks and routine system checks.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Do you cover all Islamabad sectors?',
+        answer:
+          'We support clinics across Islamabad, including the F, G and I sectors, Blue Area, DHA and nearby areas. Share your location when you contact us so we can confirm the practical arrangement.',
+      },
+      {
+        question: 'Can you come to our clinic in Islamabad?',
+        answer:
+          'On-site support can be arranged where the fault allows. Some issues need a workshop assessment. We discuss the symptoms first and recommend the least disruptive route.',
+      },
+      {
+        question: 'Do you repair ultrasound probes as well as machines?',
+        answer:
+          'Yes. We assess probe faults, cable damage, connector problems and image artifacts, and explain whether repair or replacement is the better option.',
+      },
+      {
+        question: 'Can you help source a replacement probe for an Islamabad clinic?',
+        answer:
+          'Yes. Send the system make, model, connector details and the clinical application so we can check compatible probe options and availability.',
+      },
+    ],
+    related: [
+      { label: 'Ultrasound repair in Rawalpindi', href: '/ultrasound-repair-rawalpindi' },
+      { label: 'Ultrasound machine repair', href: '/ultrasound-machine-repair-pakistan' },
+      { label: 'Ultrasound probe repair', href: '/ultrasound-probe-repair-pakistan' },
+      { label: 'Contact our team', href: '/contact' },
+    ],
+  },
+  {
+    path: '/ultrasound-repair-lahore',
+    kind: 'service',
+    metaTitle: 'Ultrasound Repair in Lahore | WTS',
+    description:
+      'Ultrasound machine and probe repair for Lahore clinics and diagnostic centres. Fault review, parts guidance, workshop repair and maintenance support.',
+    eyebrow: 'LAHORE ULTRASOUND SUPPORT',
+    h1: 'Ultrasound repair in Lahore',
+    intro:
+      'Lahore has a dense network of clinics, fertility centres and diagnostic laboratories, many running ultrasound systems for long hours. Wellness Technical Solutions supports Lahore practices with fault review, parts guidance and repair coordination, so a machine or probe problem does not stall the appointment list for longer than necessary.',
+    image: '/hero-3.webp',
+    imageAlt: 'Ultrasound repair coordination for a Lahore diagnostic centre',
+    sections: [
+      {
+        heading: 'How Lahore support works',
+        paragraphs: [
+          'Because our workshop is in Rawalpindi, Lahore requests usually begin with a detailed remote review. We ask for the machine model, the fault, photos or a short video, and whether another probe behaves normally. From there we can often identify the likely cause and explain whether a part, a workshop repair or a local check is the right next step.',
+          'For larger facilities or multi-site groups, we can coordinate a structured assessment and discuss maintenance planning. Clinics in Johar Town, Gulberg, Model Town, DHA, Faisal Town, Wapda Town and nearby areas contact us regularly for equipment and support questions.',
+        ],
+      },
+      {
+        heading: 'Faults we help Lahore clinics with',
+        bullets: [
+          'Probe recognition errors and intermittent probe faults',
+          'Image artifacts, dropouts and reduced penetration',
+          'Power, boot and software start-up problems',
+          'Display and monitor faults',
+          'Control panel, trackball and touchscreen issues',
+          'DICOM, storage and printing problems',
+          'Spare parts, replacement probes and accessories',
+        ],
+      },
+      {
+        heading: 'Sending equipment from Lahore',
+        paragraphs: [
+          'If a workshop repair is needed, we explain how to pack the machine or probe safely before dispatch. Remove probes carefully, protect the connector, keep cables with the system and include a note describing the fault. We confirm the assessment route and expected timeline before work begins so there are no surprises.',
+        ],
+      },
+      {
+        heading: 'Parts and compatibility checks',
+        paragraphs: [
+          'Older systems can be harder to source parts for, so model and part details matter. We check compatibility before ordering and tell you when a repair is unlikely to be economic. That honesty is more useful than a part that does not fit or a repair that does not last.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Do you visit Lahore for ultrasound repairs?',
+        answer:
+          'Support is arranged case by case. Many faults can be reviewed remotely first, and workshop repair can be coordinated when needed. Share the model and symptoms so we can explain the options.',
+      },
+      {
+        question: 'Can you repair a probe from Lahore?',
+        answer:
+          'Yes, probe assessment can be coordinated. Photos of the label, connector and damage help us advise before you send anything.',
+      },
+      {
+        question: 'How do I pack an ultrasound machine for transport?',
+        answer:
+          'Use the original crate or a padded case where possible, remove and protect probes, secure cables and include a written fault note. We can guide you before dispatch.',
+      },
+      {
+        question: 'Do you supply ultrasound parts in Lahore?',
+        answer:
+          'We help source compatible parts and accessories, subject to model and availability. Send the machine model and the part you need for a compatibility check.',
+      },
+    ],
+    related: [
+      { label: 'Ultrasound machine repair', href: '/ultrasound-machine-repair-pakistan' },
+      { label: 'Ultrasound probe repair', href: '/ultrasound-probe-repair-pakistan' },
+      { label: 'Ultrasound maintenance', href: '/ultrasound-machine-maintenance-pakistan' },
+      { label: 'Contact our team', href: '/contact' },
+    ],
+  },
+  {
+    path: '/ultrasound-repair-karachi',
+    kind: 'service',
+    metaTitle: 'Ultrasound Repair in Karachi | WTS',
+    description:
+      'Ultrasound machine and probe repair support for Karachi clinics and hospitals. Fault diagnosis, parts guidance and maintenance for coastal conditions.',
+    eyebrow: 'KARACHI ULTRASOUND SUPPORT',
+    h1: 'Ultrasound repair in Karachi',
+    intro:
+      'Karachi clinics deal with high patient volumes and a coastal climate that is hard on cables, connectors and probe housings. Wellness Technical Solutions supports Karachi practices with structured fault review, parts guidance and repair coordination for ultrasound machines and probes.',
+    image: '/probe.webp',
+    imageAlt: 'Ultrasound probe and machine support for Karachi clinics',
+    sections: [
+      {
+        heading: 'Remote review first, repair when it makes sense',
+        paragraphs: [
+          'Most Karachi requests start with a detailed conversation. We ask for the system model, the probe model, the exact symptom and any error message. Photos of the probe label, connector and cable are especially useful. This review often separates a probe fault from a system fault before anyone ships equipment across the country.',
+          'We support clinics and diagnostic centres in Clifton, Saddar, Gulshan-e-Iqbal, North Nazimabad, PECHS, DHA, Korangi and surrounding areas. For multi-branch practices, we can discuss a consistent maintenance approach across sites.',
+        ],
+      },
+      {
+        heading: 'Coastal conditions and probe care',
+        paragraphs: [
+          'Humidity, salt air and frequent cleaning can shorten the life of probe cables and connectors. Check strain reliefs for cracks, keep connectors clean and dry, and avoid hanging probes by their cables. If a probe has a damaged housing or exposed wiring, stop using it and arrange an assessment.',
+        ],
+        bullets: [
+          'Inspect cables and strain reliefs regularly',
+          'Dry connectors before connecting them',
+          'Use cleaning products approved for the probe housing',
+          'Store probes in a holder or case, not on the scanner',
+          'Replace damaged probe holders before they trap gel or fluid',
+        ],
+      },
+      {
+        heading: 'Common faults we review',
+        bullets: [
+          'Probe dropouts, black bands and image artifacts',
+          'Machines that fail to power on or restart mid-scan',
+          'Display, monitor and touchscreen faults',
+          'Error messages during boot or probe selection',
+          'DICOM, network and storage failures',
+          'Worn control panels and trackballs',
+        ],
+      },
+      {
+        heading: 'Getting a Karachi repair started',
+        paragraphs: [
+          'Send the machine make and model, the probe model if relevant, your area of Karachi and the best contact number. Tell us whether the fault affects one probe or every probe. We will explain whether a remote fix, a local check, a part or a workshop repair is the practical route.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Do you support clinics in Karachi?',
+        answer:
+          'Yes. Karachi clinics contact us for fault review, parts guidance and repair coordination. We confirm the practical route after understanding the model and fault.',
+      },
+      {
+        question: 'Why do probes fail more often in coastal cities?',
+        answer:
+          'Humidity, salt air and repeated cleaning can stress cables, connectors and housings. Regular inspection and correct storage help reduce avoidable damage.',
+      },
+      {
+        question: 'Can you assess a probe without visiting Karachi?',
+        answer:
+          'Often yes. Clear photos of the label, connector and damage, plus a description of the image problem, let us advise on the likely cause and next step.',
+      },
+      {
+        question: 'Do you supply replacement probes for Karachi systems?',
+        answer:
+          'We help source compatible probes subject to system model, connector and availability. Send the details so we can check suitable options.',
+      },
+    ],
+    related: [
+      { label: 'Ultrasound probe repair', href: '/ultrasound-probe-repair-pakistan' },
+      { label: 'Ultrasound machine repair', href: '/ultrasound-machine-repair-pakistan' },
+      { label: 'Probe care guide', href: '/guides/ultrasound-probe-care-and-repair' },
+      { label: 'Contact our team', href: '/contact' },
+    ],
+  },
+  {
+    path: '/ultrasound-repair-peshawar',
+    kind: 'service',
+    metaTitle: 'Ultrasound Repair in Peshawar | WTS',
+    description:
+      'Ultrasound machine and probe repair support for Peshawar clinics and hospitals. Fault review, spare parts guidance and maintenance planning.',
+    eyebrow: 'PESHAWAR ULTRASOUND SUPPORT',
+    h1: 'Ultrasound repair in Peshawar',
+    intro:
+      'Peshawar clinics and hospitals need dependable ultrasound uptime, often with limited backup equipment. Wellness Technical Solutions supports Peshawar practices with fault review, parts guidance and repair coordination for machines and probes, with clear advice before any equipment is moved.',
+    image: '/hero-2.webp',
+    imageAlt: 'Ultrasound machine support for a Peshawar clinic',
+    sections: [
+      {
+        heading: 'Support for Peshawar healthcare providers',
+        paragraphs: [
+          'We work with clinics, diagnostic centres and hospital departments in Peshawar, including University Road, Hayatabad, Saddar, Gulbahar, Kohat Road and surrounding areas. Requests usually begin with a phone or WhatsApp conversation, followed by photos or a short video of the fault. That first review helps avoid unnecessary travel and points to the right repair route.',
+          'Because Peshawar is a longer journey from our Rawalpindi workshop, accurate information at the start matters. Tell us the machine model, the probe model, the exact symptom and whether the system shows an error code.',
+        ],
+      },
+      {
+        heading: 'Faults we review for Peshawar clinics',
+        bullets: [
+          'Probe not recognised or working intermittently',
+          'Image quality loss, artifacts or missing elements',
+          'Machine power, boot and restart problems',
+          'Monitor, display and touchscreen faults',
+          'Control panel and trackball faults',
+          'DICOM, printing and storage issues',
+          'Preventive maintenance and probe inspection',
+        ],
+      },
+      {
+        heading: 'Planning a repair from Peshawar',
+        paragraphs: [
+          'After the initial review, we explain whether the fault is likely to be a probe, cable, connector, power or software issue. If a workshop repair is needed, we discuss packing, transport and the expected timeline before dispatch. If a part is required, we confirm compatibility first so the equipment is not opened twice.',
+        ],
+      },
+      {
+        heading: 'What to include in your first message',
+        bullets: [
+          'Machine make, model and serial number',
+          'Probe model or part number from the label',
+          'A description of the fault and when it started',
+          'Any error message on screen',
+          'Photos of the display, probe label and connector',
+          'Your area of Peshawar and a contact number',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Do you support Peshawar clinics remotely?',
+        answer:
+          'Yes. We can review the fault from photos, video and a description, then explain whether a part, a local check or a workshop repair is the next step.',
+      },
+      {
+        question: 'Can you repair probes from Peshawar?',
+        answer:
+          'We assess probe faults and advise on repair or replacement. Send the probe model and photos of the label, connector and any damage.',
+      },
+      {
+        question: 'How do we send equipment from Peshawar?',
+        answer:
+          'We explain packing and transport before dispatch. Protect probes and connectors, keep cables with the system and include a written fault note.',
+      },
+      {
+        question: 'Do you supply parts and accessories in Peshawar?',
+        answer:
+          'We help source compatible parts, probes and accessories subject to model and availability. Share the details so we can check options.',
+      },
+    ],
+    related: [
+      { label: 'Ultrasound machine repair', href: '/ultrasound-machine-repair-pakistan' },
+      { label: 'Ultrasound probe repair', href: '/ultrasound-probe-repair-pakistan' },
+      { label: 'Ultrasound maintenance', href: '/ultrasound-machine-maintenance-pakistan' },
+      { label: 'Contact our team', href: '/contact' },
+    ],
+  },
+  {
+    path: '/sell-used-ultrasound-machine-pakistan',
+    kind: 'service',
+    metaTitle: 'Sell Your Used or Broken Ultrasound Machine | WTS Pakistan',
+    description:
+      'We buy used, old and non-working ultrasound machines, probes and spare parts across Pakistan. Send the details for an assessment, collection guidance and refurbishment.',
+    eyebrow: 'BUY-BACK & REFURBISHMENT',
+    h1: 'Sell your used or broken ultrasound equipment',
+    intro:
+      'Wellness Technical Solutions buys used, old and non-working ultrasound machines, probes, boards and spare parts from clinics, hospitals and diagnostic centres across Pakistan. We assess what can be refurbished, what is useful for parts and what is the practical next step, so equipment does not sit unused in a store room.',
+    image: '/machines.webp',
+    imageAlt: 'Used and non-working ultrasound equipment being assessed',
+    sections: [
+      {
+        heading: 'What we buy',
+        paragraphs: [
+          'We consider complete ultrasound systems as well as individual components. Working equipment, partly working systems and non-working units can all be useful, depending on the model, condition and available parts. Tell us what you have and we will explain whether it is a fit.',
+        ],
+        bullets: [
+          'Cart-based and portable ultrasound machines',
+          'Convex, linear, phased-array and endocavitary probes',
+          'Probes with cable damage or image faults',
+          'Boards, power supplies, monitors and control panels',
+          'Spare parts, connectors and accessories',
+          'Complete systems being replaced or retired',
+        ],
+      },
+      {
+        heading: 'How the assessment works',
+        paragraphs: [
+          'Start with the make, model and a description of the condition. Photos of the machine, the probe labels, the display and any damage help a lot. If the system powers on, tell us what it does and what it does not do. If it does not power on, say so clearly — a non-working unit can still be assessed for parts value.',
+          'We review the details and explain whether we can make an offer, what information is still needed, and how collection or delivery would work. Nothing is committed until both sides agree.',
+        ],
+      },
+      {
+        heading: 'Refurbishment and reuse',
+        paragraphs: [
+          'Where a system can be repaired economically, we refurbish and test it before offering it to clinics looking for used equipment. Where a full repair is not practical, usable probes, boards and parts can help keep other machines running. That is better for budgets and reduces unnecessary electronic waste.',
+        ],
+      },
+      {
+        heading: 'What to send with your enquiry',
+        bullets: [
+          'Machine make, model and serial number',
+          'Probe models and quantities, if included',
+          'Whether the equipment powers on and produces an image',
+          'A description of any fault or damage',
+          'Photos of the machine, probe labels, display and connectors',
+          'Your city and whether the equipment can be collected',
+        ],
+      },
+      {
+        heading: 'Trade-in and upgrade options',
+        paragraphs: [
+          'If you are replacing a system, ask about a trade-in. Depending on the equipment and what you need next, a trade-in can offset part of the cost of another machine, probe or accessory. Tell us what you have and what you are looking for, and we can discuss the options.',
+        ],
+      },
+      {
+        heading: 'Before you hand over equipment',
+        paragraphs: [
+          'Back up and remove patient data where the system allows it. Remove and pack probes carefully, keep cables and accessories together, and note any faults. If the equipment is in use, tell us when it can be released so a collection or delivery can be planned without disrupting your clinic.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Do you buy broken ultrasound machines?',
+        answer:
+          'Yes. We consider non-working and partly working systems as well as working equipment. Send the model, fault details and photos so we can assess what is practical.',
+      },
+      {
+        question: 'Do you buy used ultrasound probes?',
+        answer:
+          'Yes, depending on the probe model and condition. Working probes and probes with cable or image faults can both be considered for repair, refurbishment or parts.',
+      },
+      {
+        question: 'How is the price decided?',
+        answer:
+          'The offer depends on the model, condition, included probes, part value and current demand. We explain the basis rather than giving a single figure without seeing the details.',
+      },
+      {
+        question: 'Do you collect equipment from my clinic?',
+        answer:
+          'Collection or delivery can be arranged case by case, depending on the equipment, location and schedule. Tell us your city when you enquire.',
+      },
+      {
+        question: 'Can I trade in old equipment against another machine?',
+        answer:
+          'A trade-in can be discussed against another machine, probe or accessory. Share what you have and what you need so we can explain the options.',
+      },
+    ],
+    related: [
+      { label: 'Browse ultrasound machines', href: '/products/category/machines' },
+      { label: 'Used machine buying guide', href: '/guides/used-ultrasound-machine-buying-pakistan' },
       { label: 'Ultrasound machine repair', href: '/ultrasound-machine-repair-pakistan' },
       { label: 'Contact our team', href: '/contact' },
     ],
@@ -887,6 +1378,282 @@ export const guidePages: SeoContentPage[] = [
       { label: 'Ultrasound maintenance service', href: '/ultrasound-machine-maintenance-pakistan' },
       { label: 'Ultrasound machine repair', href: '/ultrasound-machine-repair-pakistan' },
       { label: 'Probe care guide', href: '/guides/ultrasound-probe-care-and-repair' },
+      { label: 'Contact our team', href: '/contact' },
+    ],
+  },
+  {
+    path: '/guides/used-ultrasound-machine-buying-pakistan',
+    kind: 'guide',
+    metaTitle: 'Used Ultrasound Machine Buying Guide Pakistan | WTS',
+    description:
+      'How to evaluate a used ultrasound machine in Pakistan: condition checks, probe testing, service history, parts availability and the real total cost.',
+    eyebrow: 'BUYING GUIDE',
+    h1: 'Buying a used ultrasound machine in Pakistan',
+    intro:
+      'A used ultrasound system can deliver strong clinical value at a fraction of the cost of new equipment, but only if the machine, probes and support are checked properly. This guide explains what to inspect, what to ask the seller and how to judge whether a used system is genuinely good value.',
+    image: '/machines.webp',
+    imageAlt: 'Used ultrasound machine being evaluated before purchase',
+    sections: [
+      {
+        heading: 'Why clinics consider used ultrasound equipment',
+        paragraphs: [
+          'Budget is the obvious reason, but not the only one. A well-maintained premium system from a previous generation can offer image quality and features that a new entry-level machine cannot match at the same price. For clinics adding a second room, a used cart-based system can also be a practical way to expand capacity without a large capital outlay.',
+          'The trade-off is that condition, probe health and parts availability vary enormously between listings. A low price is only useful if the system can be serviced and the probes work correctly.',
+        ],
+      },
+      {
+        heading: 'Check the machine before you discuss price',
+        bullets: [
+          'Power the system on from cold and let it run for at least 20–30 minutes',
+          'Test every probe port, not just the one the seller demonstrates',
+          'Check the monitor for dead pixels, flicker, dimming or pressure marks',
+          'Test the trackball, touchscreen, keyboard and every control',
+          'Confirm the software version and whether updates are still available',
+          'Check DICOM, USB, printing and storage functions',
+          'Ask for the service history, repair records and any error logs',
+        ],
+      },
+      {
+        heading: 'Probes deserve the closest inspection',
+        paragraphs: [
+          'Probes take the most wear and are often the most expensive part to replace. Test each probe on the system and look for black bands, dropouts, weak areas or artifacts. Flex the cable gently near the strain relief and connector to see whether the image changes. Inspect the lens and housing for cracks, delamination or exposed wiring.',
+          'A probe that works intermittently can pass a short demonstration and fail in daily use. If possible, scan a tissue-equivalent phantom or a known test object rather than relying on a live scan alone.',
+        ],
+      },
+      {
+        heading: 'Parts, service and software support',
+        paragraphs: [
+          'Availability differs by brand and generation. Toshiba and Canon, GE, Aloka, Mindray, Samsung and Philips systems each have different part and probe ecosystems. Before buying, ask who can service the model locally, whether common parts are available and whether the probes use a connector that is still supported.',
+          'For older systems, a working machine with no part support can become an expensive paperweight. Factor a realistic service and probe-replacement budget into the decision, not just the purchase price.',
+        ],
+      },
+      {
+        heading: 'Questions to ask the seller',
+        bullets: [
+          'Why is the system being sold, and where was it used?',
+          'How many probes are included, and do all of them work?',
+          'Is there any service history or recent repair invoice?',
+          'Has the system been tested on all ports and applications?',
+          'Are the software licences and options included?',
+          'Can the system be inspected or demonstrated before payment?',
+          'What support, warranty or return terms are offered?',
+        ],
+      },
+      {
+        heading: 'Red flags to take seriously',
+        bullets: [
+          'A seller who will not allow a proper demonstration',
+          'Probes that are not tested or are described as “untested”',
+          'No serial number, service record or software details',
+          'A price that is far below the market for the model',
+          'Visible liquid damage, corrosion or a cracked housing',
+          'Pressure to pay before inspection',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Is a used ultrasound machine a good buy in Pakistan?',
+        answer:
+          'It can be, if the machine and probes are tested and the model has local service and parts support. The purchase price should include a realistic budget for probe checks and maintenance.',
+      },
+      {
+        question: 'How many probes should a used system include?',
+        answer:
+          'Buy the probes your clinical work needs. A convex probe is essential for abdominal and OB/GYN work, while linear and endocavitary probes support vascular, small-parts and gynaecology examinations.',
+      },
+      {
+        question: 'Can you inspect a used ultrasound machine before I buy it?',
+        answer:
+          'We can review photos, model details and fault history, and discuss the checks that matter. Where practical, we help arrange an assessment before you commit.',
+      },
+      {
+        question: 'Should I buy a used premium system or a new entry-level one?',
+        answer:
+          'It depends on your caseload, the probes you need and the support available. A used premium system can offer better imaging, but condition and parts support must be verified first.',
+      },
+    ],
+    related: [
+      { label: 'Ultrasound machine price guide', href: '/ultrasound-machine-price-pakistan' },
+      { label: 'Browse ultrasound machines', href: '/products/category/machines' },
+      { label: 'Ultrasound machine repair', href: '/ultrasound-machine-repair-pakistan' },
+      { label: 'Contact our team', href: '/contact' },
+    ],
+  },
+  {
+    path: '/guides/ultrasound-probe-repair-cost-pakistan',
+    kind: 'guide',
+    metaTitle: 'Ultrasound Probe Repair Cost in Pakistan | WTS',
+    description:
+      'What affects ultrasound probe repair cost in Pakistan: fault type, probe model, parts, and how to judge repair versus replacement before spending.',
+    eyebrow: 'PROBE REPAIR GUIDE',
+    h1: 'Ultrasound probe repair cost in Pakistan',
+    intro:
+      'Probe repair pricing is not a single number. The cost depends on the probe type, the fault, the parts required and the value of the probe itself. This guide explains the factors that drive the quote and how to decide whether repair or replacement is the better use of your budget.',
+    image: '/probe.webp',
+    imageAlt: 'Ultrasound probe assessment before repair',
+    sections: [
+      {
+        heading: 'What determines the cost',
+        paragraphs: [
+          'A probe is a precision assembly of elements, wiring, a connector and a housing. The repair cost reflects how much of that assembly must be opened, replaced or recalibrated. A damaged cable or connector is usually a different job from failed elements or a delaminated lens.',
+        ],
+        bullets: [
+          'Probe type: convex, linear, phased array and endocavitary probes differ in construction',
+          'Fault location: cable, connector, lens, housing or internal elements',
+          'Parts: some components are standard, others are model-specific',
+          'Brand and generation: older or uncommon probes can be harder to source parts for',
+          'Testing and calibration time after the repair',
+          'Urgency and transport, if the probe must be shipped',
+        ],
+      },
+      {
+        heading: 'Common faults and what they usually involve',
+        bullets: [
+          'Cable damage or a broken strain relief — often repairable',
+          'Bent, dirty or corroded connector pins — may be repairable if the connector is serviceable',
+          'Lens cracks or delamination — depends on housing and lens availability',
+          'Dead elements, black bands or dropouts — requires element-level assessment',
+          'Intermittent faults when the cable moves — often a cable or connector issue',
+          'Probe not recognised by the system — could be the probe, connector or system port',
+        ],
+      },
+      {
+        heading: 'Repair or replace?',
+        paragraphs: [
+          'The decision should compare the repair quote with the cost of a compatible replacement and the remaining life of the probe. A high-value premium probe may justify a more involved repair, while an older probe with multiple faults may not. Ask for the likely outcome, not just the price: will the repair restore full image quality, and is there a warranty on the work?',
+          'If a probe has a cracked housing or exposed wiring, stop using it immediately. Continuing to scan creates a safety risk and can make the damage worse.',
+        ],
+      },
+      {
+        heading: 'How to get an accurate quote',
+        bullets: [
+          'Photograph the probe label, part number and connector',
+          'Photograph any visible damage to the lens, housing or cable',
+          'Describe the image problem and when it appears',
+          'State the ultrasound system make and model',
+          'Say whether another probe works normally on the same system',
+          'Send a short video if the fault is intermittent',
+        ],
+      },
+      {
+        heading: 'Avoiding a poor repair',
+        paragraphs: [
+          'A cheap repair that does not restore image quality is expensive in the long run. Ask what testing will be done, whether the probe will be checked on a compatible system, and what happens if the fault returns. A clear process and a realistic explanation are better signs than a suspiciously low price.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How much does ultrasound probe repair cost in Pakistan?',
+        answer:
+          'There is no fixed price. The quote depends on the probe model, the fault and the parts required. Send photos and the probe details for a more accurate assessment.',
+      },
+      {
+        question: 'Is it cheaper to repair or replace a probe?',
+        answer:
+          'It depends on the probe value and the damage. A repairable premium probe can be worth fixing, while an older probe with several faults may be better replaced.',
+      },
+      {
+        question: 'Can a probe with a damaged cable be repaired?',
+        answer:
+          'Cable and strain-relief damage is often repairable, but the probe must be assessed first. Do not keep using a probe with exposed wiring.',
+      },
+      {
+        question: 'Do you test a probe after repair?',
+        answer:
+          'Where a compatible system is available, the probe is checked for recognition and image quality. We explain the testing and any warranty terms before work starts.',
+      },
+    ],
+    related: [
+      { label: 'Ultrasound probe repair', href: '/ultrasound-probe-repair-pakistan' },
+      { label: 'Probe care guide', href: '/guides/ultrasound-probe-care-and-repair' },
+      { label: 'Browse ultrasound probes', href: '/products/category/probes' },
+      { label: 'Contact our team', href: '/contact' },
+    ],
+  },
+  {
+    path: '/guides/toshiba-aplio-probe-compatibility',
+    kind: 'guide',
+    metaTitle: 'Toshiba Aplio Probe Compatibility Guide | WTS',
+    description:
+      'How to match Toshiba Aplio and Xario ultrasound probes to the right system and connector before buying a used transducer in Pakistan.',
+    eyebrow: 'PROBE COMPATIBILITY',
+    h1: 'Toshiba Aplio and Xario probe compatibility',
+    intro:
+      'Toshiba and Canon ultrasound systems use several probe families and connector designs, and a probe that fits one generation may not work on another. This guide explains how to check compatibility before buying a used probe for an Aplio or Xario system.',
+    image: '/probe.webp',
+    imageAlt: 'Toshiba ultrasound probe connector and label',
+    sections: [
+      {
+        heading: 'Why compatibility checks matter',
+        paragraphs: [
+          'Two probes can look similar and still differ in connector, pin configuration, element layout or software support. Connecting the wrong probe can produce a recognition error, a degraded image or no image at all. In the worst case, a mismatched connector can damage the system port.',
+          'The safest approach is to match three things: the exact system model, the probe model from its label, and the connector type. A seller’s statement that a probe “works on Toshiba” is not enough.',
+        ],
+      },
+      {
+        heading: 'Aplio and Xario families are not interchangeable',
+        paragraphs: [
+          'The Aplio XG (SSA-790A), Aplio 50 (SSA-700A) and Aplio 500 (TUS-A500) are different generations with different probe options. Xario 100 and Xario 200 also have their own supported probe sets. Some probes are shared across families, but the only reliable answer comes from the model-specific compatibility list.',
+          'Used probes are often sold by model number alone. Ask for the probe label photo and the system model you intend to use it with, then confirm the pairing before payment.',
+        ],
+      },
+      {
+        heading: 'Read the probe label carefully',
+        bullets: [
+          'Manufacturer and probe model, for example PVT-375BT or PLU-704ST',
+          'Probe type: convex, linear, phased array or endocavitary',
+          'Frequency range and centre frequency',
+          'Connector style and pin arrangement',
+          'Any system-specific suffix or revision code',
+          'Physical condition notes such as cracks, dents or cable damage',
+        ],
+      },
+      {
+        heading: 'Match the probe to the clinical application',
+        paragraphs: [
+          'Compatibility is necessary but not sufficient. A probe also needs to suit the work you do. Convex probes cover abdominal and OB/GYN imaging, linear probes suit vascular and small parts, phased arrays support cardiac work, and endocavitary probes are used for transvaginal and transrectal examinations. Buying a compatible probe that does not fit your caseload is still a poor purchase.',
+        ],
+      },
+      {
+        heading: 'Common compatibility mistakes',
+        bullets: [
+          'Assuming all Toshiba probes use the same connector',
+          'Buying by probe shape without checking the model number',
+          'Ignoring software or option requirements on the system',
+          'Skipping a test on the actual system before payment',
+          'Buying a probe with a damaged connector because it is cheap',
+          'Mixing probes between Aplio and Xario generations without confirmation',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How do I know if a Toshiba probe fits my Aplio system?',
+        answer:
+          'Check the exact system model and the probe model from its label, then confirm the pairing against the model-specific compatibility list. Photos of both labels make this easier.',
+      },
+      {
+        question: 'Are Aplio and Xario probes interchangeable?',
+        answer:
+          'Some probes are shared, but the families are different generations and not universally interchangeable. Always confirm the specific system and probe pairing.',
+      },
+      {
+        question: 'Can you help match a used probe to my machine?',
+        answer:
+          'Yes. Send the system make, model, connector details and the probe model you are considering, and we will help check compatibility before you buy.',
+      },
+      {
+        question: 'What should I check on a used probe before buying?',
+        answer:
+          'Inspect the lens, housing, cable, strain relief and connector, and test the probe on a compatible system for recognition and image quality where possible.',
+      },
+    ],
+    related: [
+      { label: 'Browse ultrasound probes', href: '/products/category/probes' },
+      { label: 'Ultrasound probe repair', href: '/ultrasound-probe-repair-pakistan' },
+      { label: 'Used machine buying guide', href: '/guides/used-ultrasound-machine-buying-pakistan' },
       { label: 'Contact our team', href: '/contact' },
     ],
   },

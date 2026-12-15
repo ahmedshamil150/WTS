@@ -201,6 +201,19 @@ export default function RepairsPage() {
               <a href="/ultrasound-probe-repair-pakistan"><strong>Ultrasound probe repair</strong><span>Image artifacts, cable damage and compatibility <span aria-hidden="true">→</span></span></a>
               <a href="/ultrasound-machine-maintenance-pakistan"><strong>Ultrasound maintenance</strong><span>Preventive checks that reduce downtime <span aria-hidden="true">→</span></span></a>
               <a href="/ultrasound-machine-price-pakistan"><strong>Ultrasound machine price guide</strong><span>What shapes a quote in Pakistan <span aria-hidden="true">→</span></span></a>
+              <a href="/sell-used-ultrasound-machine-pakistan"><strong>Sell used or broken equipment</strong><span>We buy old machines, probes and parts <span aria-hidden="true">→</span></span></a>
+            </div>
+          </div>
+
+          <div className="store-repair-resources">
+            <h2>Ultrasound repair by city</h2>
+            <p>Local support and repair coordination for clinics and diagnostic centres in major cities.</p>
+            <div className="store-repair-resource-grid">
+              <a href="/ultrasound-repair-rawalpindi"><strong>Rawalpindi</strong><span>Local assessment and workshop support <span aria-hidden="true">→</span></span></a>
+              <a href="/ultrasound-repair-islamabad"><strong>Islamabad</strong><span>Clinic visits and repair coordination <span aria-hidden="true">→</span></span></a>
+              <a href="/ultrasound-repair-lahore"><strong>Lahore</strong><span>Fault review, parts and workshop repair <span aria-hidden="true">→</span></span></a>
+              <a href="/ultrasound-repair-karachi"><strong>Karachi</strong><span>Probe care and repair support <span aria-hidden="true">→</span></span></a>
+              <a href="/ultrasound-repair-peshawar"><strong>Peshawar</strong><span>Remote review and repair planning <span aria-hidden="true">→</span></span></a>
             </div>
           </div>
 

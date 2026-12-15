@@ -1,7 +1,7 @@
 import type { Product } from '../../admin/types'
 import { itemListSchema } from '../../../../shared/structuredData'
 import ProductGrid from '../ProductGrid'
-import { categoryHref, featuredCategories, generalEnquiryUrl, slugify } from '../storeData'
+import { categoryHref, featuredCategories, slugify } from '../storeData'
 import { useSeo } from '../seo'
 import { useProducts } from '../useProducts'
 
@@ -10,7 +10,7 @@ export default function HomePage() {
   useSeo({
     title: 'Ultrasound Machine Repair & Equipment in Pakistan | WTS',
     description:
-      'Wellness Technical Solutions supplies ultrasound machines, probes, spare parts and accessories, and provides ultrasound repair and maintenance across Pakistan. Call +92 323 5599943.',
+      'Ultrasound machines, probes, spare parts and repair across Pakistan. We also buy used or broken ultrasound equipment. Call +92 323 5599943.',
     canonicalPath: '/',
     image: '/og-cover.jpg',
     jsonLd: [
@@ -19,6 +19,7 @@ export default function HomePage() {
         { name: 'Ultrasound probe repair', path: '/ultrasound-probe-repair-pakistan' },
         { name: 'Ultrasound maintenance', path: '/ultrasound-machine-maintenance-pakistan' },
         { name: 'Ultrasound machine price guide', path: '/ultrasound-machine-price-pakistan' },
+        { name: 'Sell used or broken ultrasound equipment', path: '/sell-used-ultrasound-machine-pakistan' },
       ]),
     ],
   })
@@ -106,10 +107,10 @@ export default function HomePage() {
 
       <section className="store-home-service">
         <div className="store-container store-home-service-inner">
-          <div><p className="store-eyebrow">NEED TECHNICAL SUPPORT?</p><h2>Equipment needs care, too.</h2><p>Talk to us about repair and service support for ultrasound equipment.</p></div>
+          <div><p className="store-eyebrow">NEED TECHNICAL SUPPORT?</p><h2>Equipment needs care, too.</h2><p>Talk to us about repair and service support — and about selling used or non-working ultrasound equipment.</p></div>
           <div className="store-home-service-actions">
             <a className="store-button store-button-light" href="/repairs">Our repair services <span aria-hidden="true">→</span></a>
-            <a href={generalEnquiryUrl('Hello, I would like to enquire about repair services.')}>Ask our team <span aria-hidden="true">↗</span></a>
+            <a href="/sell-used-ultrasound-machine-pakistan">We buy old equipment <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>

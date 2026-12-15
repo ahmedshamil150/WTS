@@ -75,6 +75,7 @@ const SERVICE_LINKS = [
   { name: 'Ultrasound probe repair', path: '/ultrasound-probe-repair-pakistan' },
   { name: 'Ultrasound maintenance', path: '/ultrasound-machine-maintenance-pakistan' },
   { name: 'Ultrasound machine price guide', path: '/ultrasound-machine-price-pakistan' },
+  { name: 'Sell used or broken ultrasound equipment', path: '/sell-used-ultrasound-machine-pakistan' },
 ]
 
 function normalizePath(pathname: string): string {
@@ -316,7 +317,7 @@ export async function resolveSeo(pathname: string, env: Env): Promise<SeoMeta> {
     return {
       title: 'Ultrasound Machine Repair & Equipment in Pakistan | WTS',
       description:
-        'Wellness Technical Solutions supplies ultrasound machines, probes, spare parts and accessories, and provides ultrasound repair and maintenance across Pakistan. Call +92 323 5599943.',
+        'Ultrasound machines, probes, spare parts and repair across Pakistan. We also buy used or broken ultrasound equipment. Call +92 323 5599943.',
       canonicalPath: '/',
       image: DEFAULT_IMAGE,
       type: 'website',
@@ -329,7 +330,7 @@ export async function resolveSeo(pathname: string, env: Env): Promise<SeoMeta> {
       fallback: {
         heading: 'Ultrasound equipment and repair in Pakistan',
         intro:
-          'Wellness Technical Solutions supplies ultrasound machines, probes, spare parts and accessories, and provides ultrasound repair and maintenance for clinics, hospitals and diagnostic centres across Pakistan.',
+          'Wellness Technical Solutions supplies ultrasound machines, probes, spare parts and accessories, and provides ultrasound repair and maintenance for clinics, hospitals and diagnostic centres across Pakistan. We also buy used, old and non-working ultrasound equipment for refurbishment, parts and resale.',
         links: [
           { label: 'Browse ultrasound products', href: '/products' },
           ...SERVICE_LINKS.map((item) => ({ label: item.name, href: item.path })),
@@ -426,7 +427,7 @@ export async function resolveSeo(pathname: string, env: Env): Promise<SeoMeta> {
     return {
       title: 'About Wellness Technical Solutions | Ultrasound Supplier Pakistan',
       description:
-        'Learn about Wellness Technical Solutions, a Rawalpindi-based supplier of ultrasound machines, probes, spare parts and accessories with repair and maintenance support across Pakistan.',
+        'Learn about Wellness Technical Solutions, a Rawalpindi-based ultrasound supplier offering equipment, repair, maintenance and buy-back of used or broken systems across Pakistan.',
       canonicalPath: '/about',
       image: `${SITE_URL}/home-about.webp`,
       type: 'website',
@@ -441,7 +442,7 @@ export async function resolveSeo(pathname: string, env: Env): Promise<SeoMeta> {
       fallback: {
         heading: 'About Wellness Technical Solutions',
         intro:
-          'Wellness Technical Solutions is a Rawalpindi-based supplier of ultrasound machines, probes, spare parts and accessories, with repair and maintenance support for healthcare providers across Pakistan.',
+          'Wellness Technical Solutions is a Rawalpindi-based supplier of ultrasound machines, probes, spare parts and accessories, with repair, maintenance and buy-back support for healthcare providers across Pakistan.',
         links: [
           { label: 'Browse products', href: '/products' },
           { label: 'Repair services', href: '/repairs' },
@@ -731,13 +732,41 @@ export async function buildSitemap(env: Env): Promise<string> {
   ]
 
   const categories = new Map<string, string>()
-  const products: Array<{ path: string; lastmod: string }> = []
+  const products: Array<{ path: string; lastmod: string; images: string[] }> = []
+  const galleryByProduct = new Map<string, string[]>()
+
+  try {
+    const imageRows = await env.DB.prepare(
+      'SELECT product_id, image_url FROM product_images ORDER BY sort_order ASC, created_at ASC',
+    ).all<{ product_id: string; image_url: string }>()
+    for (const image of imageRows.results ?? []) {
+      if (!image.image_url) continue
+      const list = galleryByProduct.get(image.product_id) ?? []
+      list.push(publicImageUrl(image.image_url))
+      galleryByProduct.set(image.product_id, list)
+    }
+  } catch (error) {
+    console.error('Sitemap gallery lookup failed', error)
+  }
+
   try {
     const rows = await env.DB.prepare(
-      'SELECT id,name,category,created_at FROM products WHERE active=1 ORDER BY created_at DESC',
-    ).all<{ id: string; name: string; category: string | null; created_at: string }>()
+      'SELECT id,name,category,created_at,image_url FROM products WHERE active=1 ORDER BY created_at DESC',
+    ).all<{
+      id: string
+      name: string
+      category: string | null
+      created_at: string
+      image_url: string | null
+    }>()
     for (const row of rows.results ?? []) {
-      products.push({ path: productPath(row), lastmod: isoDate(row.created_at) })
+      const gallery = galleryByProduct.get(row.id) ?? []
+      const images = gallery.length
+        ? gallery
+        : row.image_url
+          ? [publicImageUrl(row.image_url)]
+          : []
+      products.push({ path: productPath(row), lastmod: isoDate(row.created_at), images })
       if (row.category) {
         const slug = slugify(row.category)
         if (slug) categories.set(slug, row.category)
@@ -760,8 +789,9 @@ export async function buildSitemap(env: Env): Promise<string> {
   const urls: string[] = []
   for (const path of staticPaths) {
     const priority = path === '/' ? '1.0' : path.startsWith('/guides/') || path.startsWith('/ultrasound-') ? '0.8' : '0.7'
+    const lastmod = `<lastmod>${contentPublishedDate}</lastmod>`
     urls.push(
-      `  <url><loc>${escapeXml(absoluteUrl(path))}</loc><changefreq>monthly</changefreq><priority>${priority}</priority></url>`,
+      `  <url><loc>${escapeXml(absoluteUrl(path))}</loc>${lastmod}<changefreq>monthly</changefreq><priority>${priority}</priority></url>`,
     )
   }
   for (const slug of categories.keys()) {
@@ -771,14 +801,17 @@ export async function buildSitemap(env: Env): Promise<string> {
   }
   for (const product of products) {
     const lastmod = product.lastmod ? `<lastmod>${product.lastmod}</lastmod>` : ''
+    const imageTags = product.images
+      .map((image) => `<image:image><image:loc>${escapeXml(image)}</image:loc></image:image>`)
+      .join('')
     urls.push(
-      `  <url><loc>${escapeXml(absoluteUrl(product.path))}</loc>${lastmod}<changefreq>weekly</changefreq><priority>0.9</priority></url>`,
+      `  <url><loc>${escapeXml(absoluteUrl(product.path))}</loc>${lastmod}<changefreq>weekly</changefreq><priority>0.9</priority>${imageTags}</url>`,
     )
   }
 
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
     ...urls,
     '</urlset>',
     '',
