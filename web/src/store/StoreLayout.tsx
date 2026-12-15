@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { contactDetails, generalEnquiryUrl } from './storeData'
 import { hasSeo } from './seo'
+import ReviewPopup from './ReviewPopup'
 
 type StoreSection = 'home' | 'products' | 'repairs' | 'about' | 'contact'
 
@@ -103,6 +104,7 @@ export default function StoreLayout({
           <a href="https://www.wellnesstechsolutions.pk/" target="_blank" rel="noreferrer">wellnesstechsolutions.pk <span aria-hidden="true">↗</span></a>
         </div>
       </footer>
+      <ReviewPopup />
     </>
   )
 }

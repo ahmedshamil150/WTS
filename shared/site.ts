@@ -21,6 +21,10 @@ export const contactDetails = {
 
 export const MAP_URL = `https://maps.google.com/?q=${encodeURIComponent(contactDetails.address)}`
 
+/** Google Maps listing used by the "Leave a review" prompt for previous customers. */
+export const GOOGLE_REVIEW_URL =
+  'https://www.google.com/maps/place//@33.6048759,73.018124,17z/data=!3m1!4b1!4m3!3m2!1s0x38df952f16326b53:0xa930076ebd1716db!12e1'
+
 export const serviceAreas = [
   'Rawalpindi',
   'Islamabad',

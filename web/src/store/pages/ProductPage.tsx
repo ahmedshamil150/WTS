@@ -5,6 +5,7 @@ import { productPath, slugify } from '../../../../shared/slugs'
 import { breadcrumbSchema, productSchema } from '../../../../shared/structuredData'
 import OrderRequest from '../OrderRequest'
 import { absoluteUrl, useSeo } from '../seo'
+import { recordServiceHistory } from '../reviewPrompt'
 import {
   categoryHref,
   categoryName,
@@ -113,6 +114,7 @@ function EnquiryGate({ product }: { product: Product }) {
         body: JSON.stringify({ product_id: product.id, name, phone, website }),
       })
       const saved = { name: result.name, phone: result.phone, at: new Date().toISOString() }
+      recordServiceHistory('enquiry', result.id ?? undefined)
       writeStoredContact(storageKey, saved)
       setContact(saved)
     } catch (reason) {

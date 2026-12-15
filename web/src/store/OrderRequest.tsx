@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { api } from '../api'
 import type { Product } from '../admin/types'
 import { formatPrice } from './storeData'
+import { recordServiceHistory } from './reviewPrompt'
 
 interface OrderContact {
   name: string
@@ -116,6 +117,7 @@ export default function OrderRequest({ product, contact }: { product: Product; c
         whatsappUrl: result.whatsapp_url,
         at: new Date().toISOString(),
       }
+      recordServiceHistory('order', result.reference)
       writeStoredOrder(storageKey, stored)
       setPlaced(stored)
       setOpen(false)

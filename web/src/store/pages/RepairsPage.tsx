@@ -4,6 +4,7 @@ import { repairFaqs } from '../../../../shared/seoContent'
 import { breadcrumbSchema, faqSchema, serviceSchema } from '../../../../shared/structuredData'
 import { contactDetails, generalEnquiryUrl } from '../storeData'
 import { useSeo } from '../seo'
+import { recordServiceHistory } from '../reviewPrompt'
 
 const serviceAreas = [
   {
@@ -92,6 +93,7 @@ export default function RepairsPage() {
         method: 'POST',
         body: JSON.stringify({ ...form, website }),
       })
+      recordServiceHistory('repair', result.reference)
       setSubmitted({ reference: result.reference, name: form.name.trim(), equipment: form.equipment_type })
       setForm(emptyForm)
     } catch (reason) {
