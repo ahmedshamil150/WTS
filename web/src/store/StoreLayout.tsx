@@ -90,6 +90,7 @@ export default function StoreLayout({
             <a href="/ultrasound-probe-repair-pakistan">Probe repair</a>
             <a href="/ultrasound-machine-maintenance-pakistan">Maintenance</a>
             <a href="/ultrasound-machine-price-pakistan">Price guide</a>
+            <a href="/sell-used-ultrasound-machine-pakistan">Sell equipment</a>
           </div>
           <div>
             <h2>Contact</h2>

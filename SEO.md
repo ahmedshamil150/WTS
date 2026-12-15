@@ -35,6 +35,8 @@ Implementation: `worker/src/lib/seo.ts`, `worker/src/routes/seo.ts` and
 | `/ultrasound-probe-repair-pakistan` | probe repair | Service, FAQPage, BreadcrumbList |
 | `/ultrasound-machine-maintenance-pakistan` | maintenance | Service, FAQPage, BreadcrumbList |
 | `/ultrasound-machine-price-pakistan` | price research | Service, FAQPage, BreadcrumbList |
+| `/ultrasound-repair-<city>` | local repair intent (Rawalpindi, Islamabad, Lahore, Karachi, Peshawar) | Service, FAQPage, BreadcrumbList |
+| `/sell-used-ultrasound-machine-pakistan` | sell, buy-back and refurbishment | Service, FAQPage, BreadcrumbList |
 | `/guides` | guide hub | ItemList, BreadcrumbList |
 | `/guides/*` | informational long-tail | Article, FAQPage, BreadcrumbList |
 | `/about`, `/contact` | brand and local intent | Organization, LocalBusiness, BreadcrumbList |
@@ -45,7 +47,7 @@ in `worker/src/lib/seo.ts`; client-side updates are in `web/src/store/seo.ts`.
 ### Crawl files
 
 - `GET /robots.txt` — allows the storefront, blocks `/admin` and `/api/`, points to the sitemap
-- `GET /sitemap.xml` — static pages, service pages, guides, categories and every active product
+- `GET /sitemap.xml` — static pages, service pages, guides, categories and every active product, with image entries for product galleries
 - `assets/robots.txt` — static fallback for the Pages mirror
 
 The sitemap is generated from D1 on each request and cached for one hour. New products
@@ -55,7 +57,7 @@ appear automatically without a rebuild.
 
 - Header and footer link to products, repairs, guides, about and contact
 - Footer links to every repair service page
-- Repairs page links to the four service pages and shows the shared FAQ
+- Repairs page links to the core service pages, the five city pages and the buy-back page, and shows the shared FAQ
 - Guides hub links to every guide and service page
 - Category pages link to individual products using keyword-rich URLs
 - Product URLs use the form `/products/<product-name>-<uuid>`; legacy UUID URLs
@@ -99,6 +101,11 @@ These steps need access to Google/Bing or the domain DNS and cannot be done from
 | Probe repair | ultrasound probe repair, transducer repair Pakistan |
 | Maintenance | ultrasound machine maintenance, preventive maintenance |
 | Price guide | ultrasound machine price in Pakistan, ultrasound cost |
+| City pages | ultrasound repair Rawalpindi, Islamabad, Lahore, Karachi, Peshawar |
+| Buy-back | sell used ultrasound machine, buy broken ultrasound equipment, ultrasound trade-in |
+| Used buying guide | used ultrasound machine Pakistan, second-hand ultrasound |
+| Probe cost guide | ultrasound probe repair cost Pakistan, probe replacement |
+| Compatibility guide | Toshiba Aplio probe compatibility, Xario probe |
 | Machines category | ultrasound machines for sale in Pakistan |
 | Probes category | ultrasound probes and transducers Pakistan |
 | Spare parts category | ultrasound spare parts Pakistan |
