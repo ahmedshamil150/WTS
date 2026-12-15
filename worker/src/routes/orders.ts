@@ -1,5 +1,6 @@
 import { Hono } from 'hono'
 import { requireAuth, requireAdmin } from '../lib/auth'
+import { sendFormSubmit } from '../lib/email'
 import { normalizeEmail, readJsonRecord } from '../lib/request'
 import type { AppEnv } from '../lib/auth'
 import type { Env } from '../types'
@@ -134,6 +135,34 @@ orders.post('/', async (c) => {
   await c.env.DB.batch(statements)
 
   const reference = referenceFor(orderId)
+
+  const storeUrl = (c.env.STORE_URL || 'https://wellnesstechsolutions.pk').replace(/\/+$/, '')
+  const itemSummary = itemRows.map((item) => `${item.quantity} × ${item.name}`).join('\n')
+  const notification = sendFormSubmit(c.env, {
+    subject: `New order request ${reference}`,
+    fields: {
+      Reference: reference,
+      Name: name,
+      Phone: phone,
+      email: email,
+      'Delivery details': address,
+      Items: itemSummary,
+      Total: priceOnRequest ? 'Price on request' : `PKR ${total.toLocaleString('en-PK')}`,
+      'Admin panel': `${storeUrl}/admin`,
+    },
+    replyTo: email || undefined,
+    autoresponse: email
+      ? `Hi ${name},\n\nThank you for your order request ${reference}. Our team will contact you to confirm price, availability and delivery.\n\nItems:\n${itemSummary}\n\nRegards,\nWellness Technical Solutions`
+      : undefined,
+  }).catch((error) => {
+    console.error('Order notification failed', error)
+  })
+  try {
+    c.executionCtx.waitUntil(notification)
+  } catch {
+    await notification
+  }
+
   return c.json({
     id: orderId,
     reference,

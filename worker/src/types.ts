@@ -7,11 +7,9 @@ export interface Env {
   /** Comma-separated list of additional browser origins allowed to call the API. */
   ALLOWED_ORIGINS?: string
   ENVIRONMENT?: string
-  /** Resend API key used for repair-job notifications. Optional. */
-  RESEND_API_KEY?: string
-  /** Verified sender address, e.g. "WTS <no-reply@wellnesstechsolutions.pk>". */
-  EMAIL_FROM?: string
-  /** Inbox that receives new repair-job alerts. */
+  /** Inbox that receives every public form submission through FormSubmit. */
+  FORM_SUBMIT_EMAIL?: string
+  /** Legacy fallback inbox used when FORM_SUBMIT_EMAIL is not set. */
   ADMIN_NOTIFICATION_EMAIL?: string
   /** Public storefront URL used in notification emails. */
   STORE_URL?: string

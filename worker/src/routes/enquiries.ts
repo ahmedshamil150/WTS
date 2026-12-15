@@ -1,5 +1,6 @@
 import { Hono } from 'hono'
 import { requireAuth, requireAdmin } from '../lib/auth'
+import { sendFormSubmit } from '../lib/email'
 import { readJsonRecord } from '../lib/request'
 import type { AppEnv } from '../lib/auth'
 import type { ProductEnquiryRow } from '../types'
@@ -58,6 +59,25 @@ enquiries.post('/', async (c) => {
     c.env.DB.prepare('INSERT INTO audit_log (id,actor_id,action,target) VALUES (?,?,?,?)')
       .bind(crypto.randomUUID(), null, 'product_enquiry', product.id),
   ])
+
+  const storeUrl = (c.env.STORE_URL || 'https://wellnesstechsolutions.pk').replace(/\/+$/, '')
+  const notification = sendFormSubmit(c.env, {
+    subject: `New product enquiry: ${product.name}`,
+    fields: {
+      Product: product.name,
+      Name: name,
+      Phone: phone,
+      Message: message,
+      'Admin panel': `${storeUrl}/admin`,
+    },
+  }).catch((error) => {
+    console.error('Enquiry notification failed', error)
+  })
+  try {
+    c.executionCtx.waitUntil(notification)
+  } catch {
+    await notification
+  }
 
   const saved = await c.env.DB.prepare(
     'SELECT id,name,phone,product_name,contact_count FROM product_enquiries WHERE product_id=? AND phone=?',

@@ -42,20 +42,19 @@ Then update the `database_id` in `wrangler.toml`.
 
 ## 4. Secrets
 
-Set these on the Worker (not in git):
+Set this on the Worker (not in git):
 
 ```bash
 npx wrangler secret put JWT_SECRET
-# Optional: repair-request notification emails via Resend
-npx wrangler secret put RESEND_API_KEY
 ```
 
 `MAX_UPLOAD_BYTES`, `ENVIRONMENT`, `ALLOWED_ORIGINS`, `WHATSAPP_NUMBER`, `STORE_URL`,
-`ADMIN_NOTIFICATION_EMAIL` and `EMAIL_FROM` are plain vars in `wrangler.toml`.
+`FORM_SUBMIT_EMAIL` and `ADMIN_NOTIFICATION_EMAIL` are plain vars in `wrangler.toml`.
 
-For Resend, verify the sending domain and set `EMAIL_FROM` to a sender on it. Without
-`RESEND_API_KEY`, repair requests are still saved and visible in the admin panel; the
-notification is marked as skipped.
+[FormSubmit](https://formsubmit.co) delivers every enquiry, repair and order notification
+to `FORM_SUBMIT_EMAIL` (currently `shamilsohaib@gmail.com`). No API key or secret is
+needed. The first submission triggers an activation email to that inbox — open it and
+click the link once to activate delivery.
 
 ## 5. Database migrations
 

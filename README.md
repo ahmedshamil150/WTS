@@ -62,10 +62,9 @@ Copy `.env.example` to `.env` (never commit it) and fill in the Cloudflare value
 | `ALLOWED_ORIGINS` | `wrangler.toml` | Extra browser origins allowed to call the API (comma-separated) |
 | `MAX_UPLOAD_BYTES` | `wrangler.toml` | Image upload limit (default 10 MB) |
 | `WHATSAPP_NUMBER` | `wrangler.toml` | Company WhatsApp number used by the enquiry flow (digits only) |
-| `STORE_URL` | `wrangler.toml` | Public URL used in repair notification emails |
-| `ADMIN_NOTIFICATION_EMAIL` | `wrangler.toml` | Inbox that receives new repair requests |
-| `EMAIL_FROM` | `wrangler.toml` | Verified Resend sender address |
-| `RESEND_API_KEY` | Worker secret | Optional Resend key; repair emails are skipped until it is set |
+| `STORE_URL` | `wrangler.toml` | Public URL used in form notification emails |
+| `FORM_SUBMIT_EMAIL` | `wrangler.toml` | Inbox that receives every enquiry, repair and order submission |
+| `ADMIN_NOTIFICATION_EMAIL` | `wrangler.toml` | Fallback inbox if `FORM_SUBMIT_EMAIL` is not set |
 
 Local Vite loads `VITE_*` values from the project-root `.env` (`envDir` in
 `vite.config.ts`). Only `VITE_*` values are exposed to the browser.
@@ -128,23 +127,22 @@ handed to WhatsApp to confirm price, availability and delivery. A submitted
 request is remembered per product in localStorage under
 `wts:product-order:<productId>`.
 
-## Repair email notifications
+## Form notifications
 
-Repair submissions are stored immediately. Two emails are then attempted in the
-background: a notification to `ADMIN_NOTIFICATION_EMAIL` and a confirmation to the
-customer (when they supplied an email) that says we will contact them soon.
+Every public form submission — product enquiry, repair request and order request — is
+saved to D1 and emailed to `FORM_SUBMIT_EMAIL` (currently
+`shamilsohaib@gmail.com`) through [FormSubmit](https://formsubmit.co). The customer's
+WhatsApp flow is unchanged.
 
-Delivery uses [Resend](https://resend.com). Configure it on the Worker:
+Delivery is best-effort: the database write succeeds first, so a notification failure
+never blocks the customer. The result is recorded in the repair job's
+`notification_status`. When a customer supplies an email, FormSubmit's auto-reply is
+requested as well.
 
-```bash
-npx wrangler secret put RESEND_API_KEY
-```
-
-Then verify the sending domain in Resend and update `EMAIL_FROM` in `wrangler.toml` to a
-sender on that domain (for example `WTS Store <no-reply@wellnesstechsolutions.pk>`).
-Until a key is configured, submissions still succeed and the admin panel shows the
-notification as skipped. The admin can resend from the repair detail dialog after the
-key is added.
+The first submission to a new address triggers FormSubmit's activation email. Open that
+message and click the activation link once; later submissions are delivered normally.
+No API key or Worker secret is required. The admin can resend a repair notification from
+the repair detail dialog.
 
 ## CORS
 

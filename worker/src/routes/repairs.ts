@@ -1,7 +1,7 @@
 import { Hono } from 'hono'
 import { requireAuth, requireAdmin } from '../lib/auth'
 import { readJsonRecord } from '../lib/request'
-import { emailIsConfigured, escapeHtml, sendEmail } from '../lib/email'
+import { emailIsConfigured, sendFormSubmit } from '../lib/email'
 import type { AppEnv } from '../lib/auth'
 import type { Env, RepairJobRow } from '../types'
 
@@ -11,7 +11,6 @@ const CONTACT_METHODS = ['whatsapp', 'phone', 'email'] as const
 type ContactMethod = typeof CONTACT_METHODS[number]
 
 const DEFAULT_WHATSAPP = '923235599943'
-const DEFAULT_ADMIN_EMAIL = 'wellnesstechnicalsolutions@gmail.com'
 
 function normalizePhone(value: unknown): string | null {
   if (typeof value !== 'string') return null
@@ -23,100 +22,57 @@ function referenceFor(id: string): string {
   return id.slice(0, 8).toUpperCase()
 }
 
-function htmlRows(rows: Array<[string, string | null]>): string {
-  return rows
-    .filter(([, value]) => Boolean(value))
-    .map(([label, value]) => `<tr><td style="padding:6px 14px 6px 0;color:#72807f;font-size:12px;vertical-align:top;white-space:nowrap">${escapeHtml(label)}</td><td style="padding:6px 0;color:#243a3d;font-size:13px">${escapeHtml(value ?? '')}</td></tr>`)
-    .join('')
-}
-
-function textRows(rows: Array<[string, string | null]>): string {
-  return rows
-    .filter(([, value]) => Boolean(value))
-    .map(([label, value]) => `${label}: ${value}`)
-    .join('\n')
-}
-
 async function sendRepairNotifications(env: Env, job: RepairJobRow) {
   const reference = referenceFor(job.id)
   const storeUrl = (env.STORE_URL || 'https://wellnesstechsolutions.pk').replace(/\/+$/, '')
-  const adminEmail = env.ADMIN_NOTIFICATION_EMAIL || DEFAULT_ADMIN_EMAIL
   const whatsapp = (env.WHATSAPP_NUMBER || DEFAULT_WHATSAPP).replace(/\D/g, '') || DEFAULT_WHATSAPP
-  const details: Array<[string, string | null]> = [
-    ['Reference', reference],
-    ['Name', job.customer_name],
-    ['Phone', job.customer_phone],
-    ['Email', job.customer_email],
-    ['Equipment', job.equipment_type],
-    ['Make / model', job.brand_model],
-    ['Location', job.location],
-    ['Preferred contact', job.preferred_contact],
-    ['Reported issue', job.issue],
+
+  const customerLines = [
+    `Hi ${job.customer_name},`,
+    '',
+    'Thank you for contacting Wellness Technical Solutions. We have received your repair request and will contact you soon.',
+    '',
+    `Your reference is ${reference}.`,
+    `Equipment: ${job.equipment_type}`,
   ]
+  if (job.brand_model) customerLines.push(`Make / model: ${job.brand_model}`)
+  customerLines.push(
+    `Reported issue: ${job.issue}`,
+    '',
+    `If you need urgent help, call +92 51 5167348 or message us on WhatsApp: https://wa.me/${whatsapp}`,
+  )
 
-  const adminHtml = `
-    <div style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;color:#243a3d">
-      <p style="font-size:11px;letter-spacing:.12em;color:#638f82;text-transform:uppercase">Wellness Technical Solutions</p>
-      <h1 style="font-size:24px;font-weight:600;margin:0 0 8px">New repair request</h1>
-      <p style="font-size:13px;color:#72807f;margin:0 0 20px">A customer submitted a repair request from the storefront.</p>
-      <table style="border-collapse:collapse;width:100%;margin-bottom:22px">${htmlRows(details)}</table>
-      <p style="margin:0 0 6px"><a href="${storeUrl}/admin" style="display:inline-block;background:#315d50;color:#fff;text-decoration:none;padding:10px 16px;border-radius:5px;font-size:13px">Open the admin panel</a></p>
-    </div>`
-
-  const adminText = `New repair request\n\n${textRows(details)}\n\nOpen the admin panel: ${storeUrl}/admin`
-
-  const customerHtml = `
-    <div style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;color:#243a3d">
-      <p style="font-size:11px;letter-spacing:.12em;color:#638f82;text-transform:uppercase">Wellness Technical Solutions</p>
-      <h1 style="font-size:24px;font-weight:600;margin:0 0 12px">We received your repair request</h1>
-      <p style="font-size:14px;line-height:1.7">Hi ${escapeHtml(job.customer_name)},</p>
-      <p style="font-size:14px;line-height:1.7">Thank you for contacting Wellness Technical Solutions. We have received your repair request and <strong>we will contact you soon</strong>.</p>
-      <p style="font-size:13px;color:#72807f">Your reference is <strong style="color:#243a3d">${reference}</strong>.</p>
-      <table style="border-collapse:collapse;width:100%;margin:18px 0 22px">${htmlRows([
-        ['Equipment', job.equipment_type],
-        ['Make / model', job.brand_model],
-        ['Reported issue', job.issue],
-      ])}</table>
-      <p style="font-size:14px;line-height:1.7">If you need urgent help, call <a href="tel:+92515167348" style="color:#315d50">+92 51 5167348</a> or message us on <a href="https://wa.me/${whatsapp}" style="color:#315d50">WhatsApp</a>.</p>
-      <p style="font-size:12px;color:#8a9695;line-height:1.6;margin-top:24px">Wellness Technical Solutions<br />${escapeHtml('House No 615-D, Ground Portion, Near Muhammadi Masjid, Lane No. 05, Peshawar Road, Rawalpindi, Pakistan')}</p>
-    </div>`
-
-  const customerText = `Hi ${job.customer_name},\n\nThank you for contacting Wellness Technical Solutions. We have received your repair request and we will contact you soon.\n\nYour reference is ${reference}.\n\n${textRows([
-    ['Equipment', job.equipment_type],
-    ['Make / model', job.brand_model],
-    ['Reported issue', job.issue],
-  ])}\n\nIf you need urgent help, call +92 51 5167348 or message us on WhatsApp: https://wa.me/${whatsapp}\n`
-
-  const [adminResult, customerResult] = await Promise.all([
-    sendEmail(env, {
-      to: adminEmail,
-      subject: `New repair request: ${job.equipment_type} — ${job.customer_name}`,
-      html: adminHtml,
-      text: adminText,
-      replyTo: job.customer_email ?? undefined,
-    }),
-    job.customer_email
-      ? sendEmail(env, {
-          to: job.customer_email,
-          subject: `We received your repair request — ${reference}`,
-          html: customerHtml,
-          text: customerText,
-          replyTo: adminEmail,
-        })
-      : Promise.resolve({ sent: false, skipped: true }),
-  ])
+  const result = await sendFormSubmit(env, {
+    subject: `New repair request: ${job.equipment_type} — ${job.customer_name}`,
+    fields: {
+      Reference: reference,
+      Name: job.customer_name,
+      Phone: job.customer_phone,
+      email: job.customer_email,
+      Equipment: job.equipment_type,
+      'Make / model': job.brand_model,
+      Location: job.location,
+      'Preferred contact': job.preferred_contact,
+      'Reported issue': job.issue,
+      'Admin panel': `${storeUrl}/admin`,
+    },
+    replyTo: job.customer_email ?? undefined,
+    autoresponse: job.customer_email ? customerLines.join('\n') : undefined,
+  })
 
   const now = new Date().toISOString()
   const status = [
-    `admin:${adminResult.sent ? 'sent' : adminResult.skipped ? 'skipped' : 'failed'}`,
-    `customer:${job.customer_email ? customerResult.sent ? 'sent' : customerResult.skipped ? 'skipped' : 'failed' : 'no_email'}`,
+    `admin:${result.sent ? 'sent' : result.skipped ? 'skipped' : 'failed'}`,
+    `customer:${job.customer_email ? (result.sent ? 'autoresponse' : 'failed') : 'no_email'}`,
   ].join(', ')
 
   await env.DB.prepare(
     "UPDATE repair_jobs SET admin_notified_at=?, customer_notified_at=?, notification_status=?, updated_at=datetime('now') WHERE id=?",
-  ).bind(adminResult.sent ? now : null, customerResult.sent ? now : null, status, job.id).run()
+  )
+    .bind(result.sent ? now : null, result.sent && job.customer_email ? now : null, status, job.id)
+    .run()
 
-  return { admin: adminResult, customer: customerResult, status }
+  return { admin: result, status }
 }
 
 const repairs = new Hono<AppEnv>()
