@@ -216,6 +216,13 @@ export default function RepairsPage() {
               <a href="/ultrasound-repair-lahore"><strong>Lahore</strong><span>Fault review, parts and workshop repair <span aria-hidden="true">→</span></span></a>
               <a href="/ultrasound-repair-karachi"><strong>Karachi</strong><span>Probe care and repair support <span aria-hidden="true">→</span></span></a>
               <a href="/ultrasound-repair-peshawar"><strong>Peshawar</strong><span>Remote review and repair planning <span aria-hidden="true">→</span></span></a>
+              <a href="/ultrasound-repair-faisalabad"><strong>Faisalabad</strong><span>Fault review and workshop coordination <span aria-hidden="true">→</span></span></a>
+              <a href="/ultrasound-repair-multan"><strong>Multan</strong><span>Heat-aware care and part checks <span aria-hidden="true">→</span></span></a>
+              <a href="/ultrasound-repair-gujranwala"><strong>Gujranwala</strong><span>Probe and system fault guidance <span aria-hidden="true">→</span></span></a>
+              <a href="/ultrasound-repair-sialkot"><strong>Sialkot</strong><span>Portable system and probe support <span aria-hidden="true">→</span></span></a>
+              <a href="/ultrasound-repair-hyderabad"><strong>Hyderabad</strong><span>Humidity care and probe repair advice <span aria-hidden="true">→</span></span></a>
+              <a href="/ultrasound-repair-quetta"><strong>Quetta</strong><span>Remote review and careful transport <span aria-hidden="true">→</span></span></a>
+              <a href="/ultrasound-repair-abbottabad"><strong>Abbottabad</strong><span>Portable machines and Hazara support <span aria-hidden="true">→</span></span></a>
             </div>
           </div>
 

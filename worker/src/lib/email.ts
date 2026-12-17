@@ -61,10 +61,12 @@ export async function sendFormSubmit(
     return { sent: false, skipped: true }
   }
 
+  const storeUrl = (env.STORE_URL || 'https://wellnesstechsolutions.pk').replace(/\/+$/, '')
   const payload: Record<string, string> = {
     _subject: options.subject.replace(/[\r\n]+/g, ' ').slice(0, 200),
     _template: 'table',
     _captcha: 'false',
+    _url: storeUrl,
   }
   if (options.replyTo) payload._replyto = options.replyTo
   if (options.autoresponse) payload._autoresponse = options.autoresponse
@@ -75,6 +77,9 @@ export async function sendFormSubmit(
     if (text) payload[label] = text.slice(0, 5000)
   }
 
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), 15000)
+
   try {
     const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`, {
       method: 'POST',
@@ -82,8 +87,10 @@ export async function sendFormSubmit(
         'Content-Type': 'application/json',
         Accept: 'application/json',
         Origin: (env.STORE_URL || 'https://wellnesstechsolutions.pk').replace(/\/+$/, ''),
+        'User-Agent': 'WTS-Website/1.0 (+https://wellnesstechsolutions.pk)',
       },
       body: JSON.stringify(payload),
+      signal: controller.signal,
     })
 
     if (!response.ok) {
@@ -103,6 +110,9 @@ export async function sendFormSubmit(
     return { sent: true }
   } catch (error) {
     console.error('FormSubmit delivery failed', error)
-    return { sent: false, error: error instanceof Error ? error.message : 'FormSubmit delivery failed' }
+    const message = error instanceof Error ? error.message : 'FormSubmit delivery failed'
+    return { sent: false, error: controller.signal.aborted ? 'FormSubmit timed out' : message }
+  } finally {
+    clearTimeout(timeout)
   }
 }

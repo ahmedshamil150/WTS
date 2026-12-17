@@ -17,7 +17,9 @@ import {
   type BreadcrumbItem,
 } from '../../../shared/structuredData'
 import {
-  contentPublishedDate,
+  contentPagePublished,
+  contentPageUpdated,
+  contentUpdatedDate,
   findContentPage,
   guidePages,
   repairFaqs,
@@ -48,6 +50,7 @@ export interface SeoMeta {
   status?: number
   jsonLd?: unknown[]
   publishedTime?: string
+  modifiedTime?: string
   fallback?: SeoFallback
 }
 
@@ -143,7 +146,6 @@ function productSeo(
     .map(publicImageUrl)
   const imageList = images.length ? images : [DEFAULT_IMAGE]
   const canonicalPath = productPath(row)
-  const categoryLabel = row.category ? ` | ${row.category}` : ''
   const schemas: unknown[] = [
     productSchema({
       id: row.id,
@@ -168,7 +170,7 @@ function productSeo(
   ]
 
   return {
-    title: `${row.name}${categoryLabel} | WTS Pakistan`,
+    title: `${row.name} | WTS`,
     description: descriptionFor(row),
     canonicalPath,
     image: imageList[0],
@@ -263,6 +265,7 @@ function contentSeo(path: string): SeoMeta | null {
         description: page.description,
         path: page.path,
         serviceType: page.eyebrow,
+        areaServed: page.areaServed,
       }),
     )
   } else {
@@ -272,7 +275,8 @@ function contentSeo(path: string): SeoMeta | null {
         description: page.description,
         path: page.path,
         image: page.image,
-        datePublished: contentPublishedDate,
+        datePublished: contentPagePublished(page),
+        dateModified: contentPageUpdated(page),
       }),
     )
   }
@@ -286,7 +290,8 @@ function contentSeo(path: string): SeoMeta | null {
     type: page.kind === 'guide' ? 'article' : 'website',
     robots: INDEX,
     jsonLd: schemas,
-    publishedTime: page.kind === 'guide' ? contentPublishedDate : undefined,
+    publishedTime: page.kind === 'guide' ? contentPagePublished(page) : undefined,
+    modifiedTime: page.kind === 'guide' ? contentPageUpdated(page) : undefined,
     fallback: {
       heading: page.h1,
       intro: page.intro,
@@ -334,6 +339,9 @@ export async function resolveSeo(pathname: string, env: Env): Promise<SeoMeta> {
         links: [
           { label: 'Browse ultrasound products', href: '/products' },
           ...SERVICE_LINKS.map((item) => ({ label: item.name, href: item.path })),
+          ...servicePages
+            .filter((page) => page.areaServed)
+            .map((page) => ({ label: page.h1, href: page.path })),
           { label: 'Contact WTS', href: '/contact' },
         ],
       },
@@ -344,7 +352,7 @@ export async function resolveSeo(pathname: string, env: Env): Promise<SeoMeta> {
     return {
       title: 'Ultrasound Machines, Probes & Spare Parts in Pakistan | WTS',
       description:
-        'Browse ultrasound machines, probes and transducers, spare parts and accessories available through Wellness Technical Solutions in Pakistan. Request pricing and availability.',
+        'Browse ultrasound machines, probes, spare parts and accessories available through Wellness Technical Solutions in Pakistan. Request pricing and availability.',
       canonicalPath: '/products',
       image: `${SITE_URL}/machines.webp`,
       type: 'website',
@@ -417,6 +425,9 @@ export async function resolveSeo(pathname: string, env: Env): Promise<SeoMeta> {
         faqs: repairFaqs,
         links: [
           ...SERVICE_LINKS.map((item) => ({ label: item.name, href: item.path })),
+          ...servicePages
+            .filter((page) => page.areaServed)
+            .map((page) => ({ label: page.h1, href: page.path })),
           { label: 'Contact WTS', href: '/contact' },
         ],
       },
@@ -427,7 +438,7 @@ export async function resolveSeo(pathname: string, env: Env): Promise<SeoMeta> {
     return {
       title: 'About Wellness Technical Solutions | Ultrasound Supplier Pakistan',
       description:
-        'Learn about Wellness Technical Solutions, a Rawalpindi-based ultrasound supplier offering equipment, repair, maintenance and buy-back of used or broken systems across Pakistan.',
+        'Wellness Technical Solutions is a Rawalpindi ultrasound supplier offering equipment, repair, maintenance and buy-back of used or broken systems in Pakistan.',
       canonicalPath: '/about',
       image: `${SITE_URL}/home-about.webp`,
       type: 'website',
@@ -613,7 +624,9 @@ function headMarkup(seo: SeoMeta): string {
   ]
   if (seo.publishedTime) {
     tags.push(`<meta property="article:published_time" content="${escapeHtml(seo.publishedTime)}" />`)
-    tags.push(`<meta property="article:modified_time" content="${escapeHtml(seo.publishedTime)}" />`)
+    tags.push(
+      `<meta property="article:modified_time" content="${escapeHtml(seo.modifiedTime ?? seo.publishedTime)}" />`,
+    )
   }
   if (jsonLd) {
     tags.push(`<script type="application/ld+json" data-wts-seo>${jsonLd}</script>`)
@@ -720,15 +733,15 @@ function isoDate(value: string): string {
 }
 
 export async function buildSitemap(env: Env): Promise<string> {
-  const staticPaths = [
-    '/',
-    '/products',
-    '/repairs',
-    '/guides',
-    '/about',
-    '/contact',
-    ...servicePages.map((page) => page.path),
-    ...guidePages.map((page) => page.path),
+  const staticEntries: Array<{ path: string; lastmod: string }> = [
+    { path: '/', lastmod: contentUpdatedDate },
+    { path: '/products', lastmod: contentUpdatedDate },
+    { path: '/repairs', lastmod: contentUpdatedDate },
+    { path: '/guides', lastmod: contentUpdatedDate },
+    { path: '/about', lastmod: contentUpdatedDate },
+    { path: '/contact', lastmod: contentUpdatedDate },
+    ...servicePages.map((page) => ({ path: page.path, lastmod: contentPageUpdated(page) })),
+    ...guidePages.map((page) => ({ path: page.path, lastmod: contentPageUpdated(page) })),
   ]
 
   const categories = new Map<string, string>()
@@ -787,9 +800,10 @@ export async function buildSitemap(env: Env): Promise<string> {
   }
 
   const urls: string[] = []
-  for (const path of staticPaths) {
+  for (const entry of staticEntries) {
+    const path = entry.path
     const priority = path === '/' ? '1.0' : path.startsWith('/guides/') || path.startsWith('/ultrasound-') ? '0.8' : '0.7'
-    const lastmod = `<lastmod>${contentPublishedDate}</lastmod>`
+    const lastmod = `<lastmod>${entry.lastmod}</lastmod>`
     urls.push(
       `  <url><loc>${escapeXml(absoluteUrl(path))}</loc>${lastmod}<changefreq>monthly</changefreq><priority>${priority}</priority></url>`,
     )

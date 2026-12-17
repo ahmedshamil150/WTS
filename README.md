@@ -27,7 +27,8 @@ Full SEO implementation notes live in [`SEO.md`](./SEO.md). In short:
 
 - The Worker injects route-specific titles, descriptions, canonicals, Open Graph tags and JSON-LD before sending HTML.
 - `/robots.txt` and a D1-backed `/sitemap.xml` are served by the Worker.
-- Service pages, a guides hub and four long-form guides target Pakistan ultrasound repair, probe, maintenance and pricing searches.
+- Service pages, 12 city repair pages, a guides hub and ten long-form guides target Pakistan ultrasound repair, probe, maintenance, pricing and buy-back searches.
+- Missing route metadata returns real 404s with `noindex`; `/admin` stays `noindex`.
 - `npm run build` is still the only frontend build step; no separate prerender step is required.
 
 Google Search Console and Bing Webmaster Tools still need the domain owner to verify the
@@ -135,9 +136,9 @@ saved to D1 and emailed to `FORM_SUBMIT_EMAIL` (currently
 WhatsApp flow is unchanged.
 
 Delivery is best-effort: the database write succeeds first, so a notification failure
-never blocks the customer. The result is recorded in the repair job's
-`notification_status`. When a customer supplies an email, FormSubmit's auto-reply is
-requested as well.
+never blocks the customer. The request to FormSubmit times out after 15 seconds and the
+result is recorded in the repair job's `notification_status`. When a customer supplies an
+email, FormSubmit's auto-reply is requested as well.
 
 The first submission to a new address triggers FormSubmit's activation email. Open that
 message and click the activation link once; later submissions are delivered normally.

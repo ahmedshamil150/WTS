@@ -160,6 +160,8 @@ export function serviceSchema(input: {
   description: string
   path: string
   serviceType: string
+  /** City for a local service page; defaults to countrywide Pakistan. */
+  areaServed?: string
 }) {
   return {
     '@context': 'https://schema.org',
@@ -169,7 +171,9 @@ export function serviceSchema(input: {
     serviceType: input.serviceType,
     url: `${SITE_URL}${input.path}`,
     provider: { '@id': ORGANIZATION_ID },
-    areaServed: { '@type': 'Country', name: 'Pakistan' },
+    areaServed: input.areaServed
+      ? { '@type': 'City', name: input.areaServed }
+      : { '@type': 'Country', name: 'Pakistan' },
     availableChannel: {
       '@type': 'ServiceChannel',
       serviceUrl: `${SITE_URL}/repairs`,

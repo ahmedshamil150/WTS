@@ -10,6 +10,7 @@ export interface SeoOptions {
   type?: 'website' | 'article' | 'product'
   robots?: string
   publishedTime?: string
+  modifiedTime?: string
   jsonLd?: unknown[]
 }
 
@@ -73,6 +74,7 @@ export function setSeo(options: SeoOptions) {
 
   if (options.publishedTime) {
     upsertMeta('property', 'article:published_time', options.publishedTime)
+    upsertMeta('property', 'article:modified_time', options.modifiedTime ?? options.publishedTime)
   }
 
   document.head.querySelectorAll('script[data-wts-seo]').forEach((script) => script.remove())

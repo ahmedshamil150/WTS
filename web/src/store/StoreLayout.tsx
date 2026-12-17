@@ -99,6 +99,21 @@ export default function StoreLayout({
             <p>{contactDetails.address}</p>
           </div>
         </div>
+        <nav className="store-footer-areas" aria-label="Ultrasound repair by city">
+          <span>Repair by city:</span>
+          <a href="/ultrasound-repair-rawalpindi">Rawalpindi</a>
+          <a href="/ultrasound-repair-islamabad">Islamabad</a>
+          <a href="/ultrasound-repair-lahore">Lahore</a>
+          <a href="/ultrasound-repair-karachi">Karachi</a>
+          <a href="/ultrasound-repair-peshawar">Peshawar</a>
+          <a href="/ultrasound-repair-faisalabad">Faisalabad</a>
+          <a href="/ultrasound-repair-multan">Multan</a>
+          <a href="/ultrasound-repair-gujranwala">Gujranwala</a>
+          <a href="/ultrasound-repair-sialkot">Sialkot</a>
+          <a href="/ultrasound-repair-hyderabad">Hyderabad</a>
+          <a href="/ultrasound-repair-quetta">Quetta</a>
+          <a href="/ultrasound-repair-abbottabad">Abbottabad</a>
+        </nav>
         <div className="store-footer-bottom">
           <span>© {new Date().getFullYear()} Wellness Technical Solutions</span>
           <a href="https://www.wellnesstechsolutions.pk/" target="_blank" rel="noreferrer">wellnesstechsolutions.pk <span aria-hidden="true">↗</span></a>

@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import type { SeoContentPage } from '../../../../shared/seoContent'
-import { contentPublishedDate } from '../../../../shared/seoContent'
+import { contentPagePublished, contentPageUpdated } from '../../../../shared/seoContent'
 import {
   articleSchema,
   breadcrumbSchema,
@@ -28,6 +28,7 @@ export default function ContentPage({ page }: { page: SeoContentPage }) {
           description: page.description,
           path: page.path,
           serviceType: page.eyebrow,
+          areaServed: page.areaServed,
         }),
       )
     } else {
@@ -37,7 +38,8 @@ export default function ContentPage({ page }: { page: SeoContentPage }) {
           description: page.description,
           path: page.path,
           image: page.image,
-          datePublished: contentPublishedDate,
+          datePublished: contentPagePublished(page),
+          dateModified: contentPageUpdated(page),
         }),
       )
     }
@@ -51,7 +53,8 @@ export default function ContentPage({ page }: { page: SeoContentPage }) {
     canonicalPath: page.path,
     image: page.image,
     type: page.kind === 'guide' ? 'article' : 'website',
-    publishedTime: page.kind === 'guide' ? contentPublishedDate : undefined,
+    publishedTime: page.kind === 'guide' ? contentPagePublished(page) : undefined,
+    modifiedTime: page.kind === 'guide' ? contentPageUpdated(page) : undefined,
     jsonLd,
   })
 
